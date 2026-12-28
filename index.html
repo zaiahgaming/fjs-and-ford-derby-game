@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Crumple derby</title>
+<meta name="claude:search" content="A cel-shaded 3D demolition derby game with Toyota FJs and Ford Focuses. Pick a car, paint and door number, then ram rivals in a dirt arena until one car is left, free-for-all or FJs against Focuses. Comic book look with thick ink outlines, halftone shadows and crash words. Keyboard, touch and gamepad. Also: car crash game, smash-up derby, bumper cars, toon shading.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Knewave&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d1526;--paper:#fdf6e6;--clay:#e08a4a;--red:#e02b22;--sun:#ffd23f;--teal:#16b3a6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#8edcec;color:var(--ink);font:500 17px/1.4 "Barlow Semi Condensed","Arial Narrow",sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2,.pow b,#count,#go,#again{font-family:Knewave,Impact,sans-serif;font-weight:400}
+p,ul,h1,h2{margin:0;padding:0}ul{list-style:none}[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;font-size:20px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);font-weight:700;padding:4px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#fff}button[aria-pressed=true]{background:var(--sun)}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 9px var(--ink)}
+.panel{background:var(--paper);border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink)}
+#menu,#hud,#count{display:none}body[data-s=menu].ready #menu{display:block}body[data-s=play] #hud,body[data-s=count] #hud{display:block}body[data-s=play] #count,body[data-s=count] #count{display:block}
+#menu h1{position:fixed;left:max(20px,env(safe-area-inset-left));top:max(26px,calc(env(safe-area-inset-top) + 20px));font-size:clamp(38px,6.4vw,78px);line-height:.95;color:var(--paper);-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;transform:rotate(-3deg);transform-origin:0 0;padding:.12em}
+#setup{position:fixed;padding:14px 16px;display:grid;gap:9px;overflow:auto}
+@media(min-width:860px){#setup{left:26px;width:370px;top:clamp(100px,16vh,150px);max-height:calc(100% - clamp(116px,18vh,176px))}}
+@media(max-width:859px){#setup{left:max(10px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));max-height:56%;gap:9px;padding:12px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.car{font-size:21px;line-height:1.1;padding:9px}
+#stats{display:grid;gap:3px}#stats li{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;font-size:15px}
+i{font-style:normal}i:has(>u){display:block;height:11px;border:2.5px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden}u{display:block;height:100%;background:var(--red);text-decoration:none}
+#stats u{background:var(--teal)}
+#paints{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#paints button{background:var(--c);padding:0;min-height:44px}#paints button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 7px var(--ink)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.row label{font-weight:700}
+#num{width:74px;height:44px;text-align:center;font-size:22px;font-family:Knewave,Impact,sans-serif;border:3px solid var(--ink);border-radius:10px;background:#fff}
+#go,#again{background:var(--red);color:#fff;font-size:28px;min-height:58px;line-height:1}#go{position:sticky;bottom:0;box-shadow:0 0 0 5px var(--paper)}#go:hover,#again:hover{background:#f5402f}
+.keys{font-size:14.5px;line-height:1.35}.touch .keys.k,body:not(.touch) .keys.t{display:none}
+#cond{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;gap:10px;padding:8px 12px 8px 8px;width:206px;box-shadow:4px 4px 0 var(--ink);border-width:3px}
+#cond svg{width:42px;flex:none}#cond div{flex:1;display:grid;align-content:center;gap:2px;font-weight:700;font-size:14px}#hp{font:400 25px/1 Knewave,Impact,sans-serif}#bob{background:#ff8424}
+#top{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;color:var(--paper);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;font:400 24px/1.1 Knewave,Impact,sans-serif;white-space:nowrap}#clock{display:block;font-size:17px}
+#side{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:grid;gap:8px;justify-items:end}#map{width:148px;display:block}#side button{font-size:14px;padding:2px 10px}
+#feed{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:5px;pointer-events:none;width:max-content;max-width:92vw}
+#feed p{background:var(--paper);border:3px solid var(--ink);border-radius:9px;padding:1px 11px;font-weight:700;font-size:16px}#feed .me{background:var(--sun);font-size:19px}
+#warn{position:fixed;top:max(84px,calc(env(safe-area-inset-top) + 74px));left:50%;transform:translateX(-50%);background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:3px 14px;font-weight:700;white-space:nowrap}
+#count{position:fixed;inset:24% 0 auto;text-align:center;font-size:clamp(64px,15vw,150px);line-height:1;color:var(--sun);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;pointer-events:none}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}body:not([data-s=play]) #fx .pow{display:none}
+.pow{position:absolute;left:0;top:0;width:210px;height:150px;display:grid;place-items:center;visibility:hidden;will-change:transform}.pow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pow path{stroke:var(--ink);stroke-width:7;stroke-linejoin:round;fill:var(--red)}.pow path+path{stroke:none;fill:var(--sun)}.k1 path{fill:#ff8424}.k1 path+path{fill:var(--paper)}.k2 path{fill:#2c82e8}.k2 path+path{fill:var(--sun)}
+.pow b{position:relative;font-size:36px;color:var(--red);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;white-space:nowrap}.k1 b,.k2 b{color:#fff}
+.tag{position:absolute;left:0;top:0;visibility:hidden;display:flex;align-items:center;will-change:transform}.tag span{font:400 16px/1.35 Knewave,Impact,sans-serif;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;border:2.5px solid var(--ink);border-radius:7px;padding:0 6px}.tag i{width:46px;margin-left:-3px}.tag.ally u{background:var(--teal)}
+.sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 36px));max-height:calc(100% - 30px);overflow:auto;padding:20px;display:grid;gap:14px;text-align:center}.sheet h2{font-size:clamp(36px,9vw,52px);line-height:1.02;color:var(--red)}
+#result{top:auto;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,0)}
+#r-n{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:14px;line-height:1.15}#r-n b{display:block;font:400 30px/1.1 Knewave,Impact,sans-serif}#r-b:empty{display:none}
+#stick,#pads{display:none}.touch #stick{display:block;position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;border:4px solid var(--ink);background:rgba(253,246,230,.5);touch-action:none}
+#stick b{position:absolute;inset:33px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
+.touch #pads{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));display:grid;grid-template-columns:76px 76px;gap:10px}#pads button{height:66px;padding:0;touch-action:none;font-size:16px}#pads [data-k=boost]{grid-column:1/-1;background:#ff8424;font-size:21px}
+.touch #feed{bottom:auto;top:max(128px,calc(env(safe-area-inset-top) + 118px))}.touch #warn{top:200px}
+@media(min-width:601px) and (max-width:859px){#paints{grid-template-columns:repeat(12,1fr)}#stats{grid-template-columns:repeat(3,1fr);gap:14px}#stats li{grid-template-columns:54px 1fr}}
+@media(max-width:600px){#cond{width:148px;gap:7px;padding:6px 9px 6px 6px}#cond svg{width:32px}#map{width:98px}#top{font-size:18px}#clock{font-size:15px}#side button{font-size:13px;padding:2px 8px}#setup{font-size:16px}#blurb{display:none}}
+</style></head>
+<body data-s="menu">
+<canvas id="view" aria-label="Demolition derby arena"></canvas>
+<p id="load">Crumple derby is rolling out of the garage…</p>
+<div id="fx" aria-hidden="true"></div>
+
+<main id="menu">
+  <h1>Crumple derby</h1>
+  <form id="setup" class="panel" onsubmit="return false">
+    <button type="button" id="go" data-go="1" style="order:9">Start wrecking</button>
+    <div class="two"><button type="button" class="car" data-car="fj">Toyota FJ</button><button type="button" class="car" data-car="focus">Ford Focus</button></div>
+    <p id="blurb"></p>
+    <ul id="stats"></ul>
+    <div id="paints" role="group" aria-label="Paint"></div>
+    <div class="row"><label for="num">Door number</label><input id="num" inputmode="numeric" maxlength="2" autocomplete="off"><button type="button" class="mute">Sound on</button></div>
+    <div class="two"><button type="button" data-mode="all">Free-for-all</button><button type="button" data-mode="team">FJs vs Focuses</button></div>
+    <div class="three" role="group" aria-label="Number of rivals"><button type="button" data-riv="5">5 rivals</button><button type="button" data-riv="7">7 rivals</button><button type="button" data-riv="11">11 rivals</button></div>
+    <p class="keys k" style="order:10">WASD or arrows to drive, Shift to boost, Space to slide, R to look back, C for camera, H for horn. Your rear end takes hits best.</p>
+    <p class="keys t" style="order:10">Push the stick where you want to go, pull down to reverse. Your rear end takes hits best.</p>
+  </form>
+</main>
+
+<section id="hud" aria-label="Match status">
+  <div id="cond" class="panel"><svg viewBox="0 0 60 104" stroke="#1d1526" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path id="z-front" d="M10 32V16Q12 3 30 3t20 13v16L42 38H18z"/><path id="z-left" d="M10 32l8 6v32l-8 6z"/><path id="z-right" d="M50 32l-8 6v32l8 6z"/><path id="z-rear" d="M10 76l8-6h24l8 6v14q0 11-10 11H20q-10 0-10-11z"/><path d="M18 38h24v32H18z" fill="#31526b"/></svg>
+    <div><span id="hp">100%</span><i><u id="hpb"></u></i><span>Boost</span><i><u id="bob"></u></i></div></div>
+  <div id="top"><span id="left"></span><span id="clock"></span></div>
+  <div id="side"><canvas id="map" width="296" height="214"></canvas><div class="row"><button type="button" id="cbtn">Camera</button><button type="button" id="pbtn">Pause</button></div></div>
+  <p id="warn" hidden>Hit somebody! Your engine is overheating.</p>
+  <div id="feed" aria-live="polite"></div>
+  <div id="stick"><b></b></div>
+  <div id="pads"><button type="button" data-k="boost">Boost</button><button type="button" data-k="hand">Slide</button><button type="button" data-k="rev">Reverse</button></div>
+</section>
+<div id="count" aria-live="assertive"></div>
+
+<div id="pause" class="panel sheet" hidden><h2>Paused</h2><button type="button" id="resume">Keep going</button><button type="button" class="mute">Sound on</button><button type="button" data-garage="1">Back to garage</button></div>
+<div id="result" class="panel sheet" hidden><h2 id="r-t"></h2><p id="r-s"></p><ul id="r-n"></ul><p id="r-b"></p><button type="button" id="again" data-go="1">Go again</button><button type="button" data-garage="1">Back to garage</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" onerror="document.getElementById('load').textContent='The 3D engine could not load. Check your connection and reload.'"></script>
+<script src="cars.js"></script>
+<script src="game.js"></script>
+</body></html>
