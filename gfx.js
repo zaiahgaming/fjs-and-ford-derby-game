@@ -42,7 +42,7 @@ attribute float aWalk;
 #if defined(PED) || defined(CROWD)
 attribute vec3 aSkin, aHair, aLegs;
 #endif
-varying vec3 vN, vV, vCol, vW; varying vec2 vKP, vUv2;
+varying vec3 vN, vV, vCol, vW, vG; varying vec2 vKP, vUv2;
 uniform float uTime, uHype;
 #include <common>
 #include <shadowmap_pars_vertex>
@@ -79,11 +79,17 @@ void main(){
   #if defined(PED) || defined(CROWD)
     if(aCol.r<-3.5) vCol = aLegs; else if(aCol.r<-2.5) vCol = aHair; else if(aCol.r<-1.5) vCol = aSkin;
   #endif
-  vW = (modelMatrix*w).xyz; vN = transformedNormal; vV = mvPosition.xyz; vKP = aKP; vUv2 = uv;
+  vW = (modelMatrix*w).xyz;
+  #ifdef USE_INSTANCING
+    vG = vW;
+  #else
+    vG = position; // the shine on a car's glass belongs to the car, or it would race across at speed
+  #endif
+  vN = transformedNormal; vV = mvPosition.xyz; vKP = aKP; vUv2 = uv;
 }`;
 const FS = `
 layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
-varying vec3 vN, vV, vCol, vW; varying vec2 vKP, vUv2;
+varying vec3 vN, vV, vCol, vW, vG; varying vec2 vKP, vUv2;
 uniform sampler2D uMap; uniform float uId, uPx, uTime; uniform float uFar; uniform vec3 uShade, uMid, uHi, uHaze, uHz; uniform float uStar;
 #include <common>
 #include <packing>
@@ -138,7 +144,7 @@ void main(){
     float rim = 1.-max(dot(n,v),0.);
     c = mix(c, c*1.25+.06, band(.72,rim)*lit*.6);
   } else if(k>1.5 && k<2.5){
-    float d = vW.x*.55+vW.y*1.7+vW.z*.35+dot(n,v)*1.4;
+    float d = vG.x*.55+vG.y*1.7+vG.z*.35+dot(n,v)*1.4;
     float st = fract(d*.9), gl = step(.50,st)*step(st,.70)+step(.76,st)*step(st,.81);
     c = mix(alb*mix(.72,1.05,lit), vec3(.72,.92,.98), gl*.75);
   } else if(k>4.5){

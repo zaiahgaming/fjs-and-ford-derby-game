@@ -470,7 +470,7 @@ function camera(v, dt) {
 }
 
 /* ---------- loop ---------- */
-const STEP = 1/90; let acc = 0, last = 0, slowF = 0, frames = 0, flakes = null;
+const STEP = 1/90; let last = 0, slowF = 0, frames = 0, flakes = null;
 function step(dt) {
   const run = state === 'play' || state === 'end', W0 = here === 'world'; if (run) now += dt;
   for (const c of cars) {
@@ -507,7 +507,8 @@ function tick(raw) {
   let dt = frozen() ? 0 : raw; if (stop > 0) { stop -= raw; dt *= .08; } if (slow > 0) { slow -= raw; dt *= .35; } online(raw);
   if (state === 'count' && dt && !wiping) { const a = Math.ceil(count); count -= raw; const b = Math.ceil(count); if (a !== b && b > 0 && b < 4) sfx.beep(330); $('count').textContent = b > 0 ? Math.min(b, 3) : race ? 'Go!' : "Wreck 'em!"; if (count <= 0) { sfx.beep(660, .5); show('play'); hype = 1; setTimeout(() => { $('count').textContent = ''; }, 900); } }
   if (here === 'world' && dt && player) { island(dt); alive(U.uTime.value); }
-  acc += dt; let n = 0; while (acc >= STEP && n < 9) { step(STEP); acc -= STEP; n++; } if (n === 9) acc = 0; if (here === 'world' && dt) keepClear();
+  // split each frame into equal steps with nothing left over, so cars never jitter against the camera
+  if (dt > 0) { const n = Math.min(9, Math.ceil(dt/STEP-.001)); for (let i = 0; i < n; i++) step(dt/n); } if (here === 'world' && dt) keepClear();
   U.uTime.value += calm ? 0 : dt; hype = Math.max(state === 'menu' ? .1 : .06, hype-dt*.35); U.uHype.value = calm ? 0 : hype; if (!calm) for (const s of spinners) s.rotation.z += s.userData.spin*dt;
   if (dt) { for (const c of cars) c.sync(dt); trails(dt); smoke.step(dt); glow.step(dt); flyParts(dt); }
   for (const v of views) camera(v, frozen() ? 0 : raw); hud(raw); if (!frozen()) { sfx.tick(player, state !== 'menu'); sfx.music(); }
