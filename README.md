@@ -6,9 +6,9 @@ Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive aroun
 
 ## What's in it
 
-- **8 cars:** Toyota FJ, 100 Series, Sienna, Highlander and Tacoma; Ford Focus, F-150 and Crown Victoria
+- **14 cars:** Toyota FJ, 100 Series, Sienna, Highlander, Tacoma, Supra and Prius; Ford Focus, F-150, Crown Victoria, Mustang, Bronco, Explorer and Transit
 - **5 arenas:** a dirt bowl, a frozen lake, a scrapyard, a pier you can be knocked off, and a night track
-- **An island to explore:** a city, a small town, a farm, a harbour, a snowy mountain, a desert canyon and a beach, with 3 races, ramps, day and night, and 50 golden lug nuts to find (25 unlocks gold paint)
+- **An island to explore:** a city, a small town, a farm, a harbour, a snowy mountain, a desert canyon and a beach, with 4 races, ramps, day and night, and 50 golden lug nuts to find (25 unlocks gold paint)
 - **Islanders:** drivers who keep to their lane, brake and honk, a school bus, an ice cream truck, and people on foot who always jump clear (they can never be hit)
 - **Ways to play:** solo, split screen, or online with a room code (up to 8 players)
 
@@ -40,7 +40,7 @@ The filter's word list comes from the [List of Dirty, Naughty, Obscene, and Othe
 
 ## Files
 
-- `cars.js` builds the cars
+- `cars.js` builds the cars, and `cars.webp` holds their garage pictures
 - `gfx.js` draws the comic-book look
 - `places.js` builds the arenas
 - `kit.js` has the island's models: trees, buildings, boats, people

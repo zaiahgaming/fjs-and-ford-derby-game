@@ -148,12 +148,24 @@ const SPECS = {
     wr: .41, ww: .27, wx: .86, wz: [1.32, -1.26], stats: [66, 75, 66, 65], blurb: 'The all-rounder. No weak spots, no excuses.' },
   tacoma: { name: 'Tacoma', full: 'Toyota Tacoma', team: 'toyota', hl: 2.28, hw: .95, h: 1.82, mass: 1.8, acc: 15.4, vmax: 18.8, turn: 2.2, grip: 4.2, armor: 1,
     wr: .46, ww: .3, wx: .88, wz: [1.44, -1.36], lug: 1, stats: [68, 70, 58, 95], blurb: 'Light in the tail, so it slides. Brilliant on dirt and sand.' },
+  supra: { name: 'Supra', full: 'Toyota Supra', team: 'toyota', hl: 2.16, hw: .92, h: 1.24, mass: 1.45, acc: 17.4, vmax: 23, turn: 2.6, grip: 3.9, armor: .98,
+    wr: .37, ww: .28, wx: .82, wz: [1.3, -1.3], stats: [48, 100, 84, 25], blurb: 'All engine and wing. The fastest thing on the island, if you can keep it straight.' },
+  prius: { name: 'Prius', full: 'Toyota Prius', team: 'toyota', hl: 2.08, hw: .87, h: 1.48, mass: 1.45, acc: 16.2, vmax: 20.6, turn: 2.7, grip: 4.5, armor: 1.04,
+    wr: .36, ww: .23, wx: .8, wz: [1.3, -1.28], stats: [48, 82, 88, 38], blurb: 'Quiet, light and grippy. Nobody ever hears it coming.' },
   focus: { name: 'Focus', full: 'Ford Focus', team: 'ford', hl: 2.04, hw: .87, h: 1.45, mass: 1.35, acc: 17, vmax: 22, turn: 2.75, grip: 4.1, armor: 1,
     wr: .36, ww: .24, wx: .8, wz: [1.26, -1.24], stats: [42, 95, 92, 35], blurb: 'Quick and nimble. Hit first, then get out of the way.' },
   f150: { name: 'F-150', full: 'Ford F-150', team: 'ford', hl: 2.42, hw: 1.01, h: 1.9, mass: 2.2, acc: 13.9, vmax: 18.6, turn: 1.9, grip: 4.3, armor: 1.02,
     wr: .47, ww: .31, wx: .93, wz: [1.54, -1.44], lug: 1, stats: [90, 68, 38, 80], blurb: 'Full-size truck, full-size hits. Give it room to turn.' },
   crownvic: { name: 'Crown Vic', full: 'Ford Crown Victoria', team: 'ford', hl: 2.38, hw: .95, h: 1.42, mass: 1.8, acc: 15.6, vmax: 21, turn: 2.15, grip: 3.9, armor: 1.05,
-    wr: .37, ww: .25, wx: .87, wz: [1.46, -1.36], stats: [70, 88, 52, 35], blurb: 'The derby classic. Long steel at both ends and a big engine.' }
+    wr: .37, ww: .25, wx: .87, wz: [1.46, -1.36], stats: [70, 88, 52, 35], blurb: 'The derby classic. Long steel at both ends and a big engine.' },
+  mustang: { name: 'Mustang', full: 'Ford Mustang', team: 'ford', hl: 2.2, hw: .94, h: 1.32, mass: 1.6, acc: 17, vmax: 22.4, turn: 2.35, grip: 3.7, armor: 1.02,
+    wr: .38, ww: .28, wx: .85, wz: [1.36, -1.24], stats: [57, 97, 68, 30], blurb: 'A loud old fastback that loves to go sideways.' },
+  bronco: { name: 'Bronco', full: 'Ford Bronco', team: 'ford', hl: 2.08, hw: .99, h: 1.92, mass: 1.95, acc: 14, vmax: 17.9, turn: 2.2, grip: 4.5, armor: 1.03,
+    wr: .48, ww: .32, wx: .9, wz: [1.28, -1.24], lug: 1, stats: [78, 62, 60, 94], blurb: 'Short, square and stubborn. The FJ finally has a rival.' },
+  explorer: { name: 'Explorer', full: 'Ford Explorer', team: 'ford', hl: 2.2, hw: .95, h: 1.74, mass: 1.85, acc: 14.5, vmax: 19, turn: 2.2, grip: 4.4, armor: 1.04,
+    wr: .42, ww: .28, wx: .86, wz: [1.38, -1.32], lug: 1, stats: [70, 72, 58, 72], blurb: 'A nineties family wagon with nothing left to lose.' },
+  transit: { name: 'Transit', full: 'Ford Transit', team: 'ford', hl: 2.5, hw: 1.0, h: 2.36, mass: 2.35, acc: 13, vmax: 17.6, turn: 1.9, grip: 4.6, armor: 1.08,
+    wr: .42, ww: .27, wx: .9, wz: [1.55, -1.5], stats: [96, 56, 36, 42], blurb: 'A delivery van. Today it delivers dents.' }
 };
 const KINDS = Object.keys(SPECS), STAT_NAMES = ['Weight', 'Speed', 'Turning', 'Off-road'];
 
@@ -189,7 +201,25 @@ const PAD = .06, DESIGNS = {
     bar: { f: [.52,.8,.14,SIL], r: [.52,.72,.13,SIL] } },
   crownvic: { z0: 2.16, z1: -2.2, W: [[2.16,.78],[2.05,.86],[1.8,.905],[1.0,.925],[-1.5,.925],[-2.05,.885],[-2.2,.81]], sill: .29, sh: [[2.16,.78],[1.5,.865],[.96,.92],[-.9,.94],[-1.62,.92],[-2.2,.85]], tuck: .07, tum: .08, bowF: .1, bowR: .07, crown: .05, bowW: .13,
     lines: [[.96,.18],[-.12,-.16],[-.92,-.86],[-1.6,-1.06]], ry: [1.31,1.38,1.38,1.32], wr: .65, win: [[.14,.04,.05,.1],[.04,.06,.05,.1],null], trunk: 1, doors: [.9,-.14,-.96], flare: [.02, .035, null], mirror: null, rim: 'hub', belt: SIL,
-    bar: { f: [.32,.58,.11,null], r: [.34,.6,.1,null] } }
+    bar: { f: [.32,.58,.11,null], r: [.34,.6,.1,null] } },
+  supra: { z0: 1.88, z1: -1.96, W: [[1.88,.62],[1.76,.77],[1.45,.87],[1.0,.89],[0,.865],[-1.2,.905],[-1.7,.875],[-1.96,.76]], sill: .23, sh: [[1.88,.6],[1.5,.74],[1.0,.83],[.6,.865],[-.4,.89],[-1.3,.95],[-1.96,.93]], tuck: .07, tum: .1, bowF: .22, bowR: .1, rkF: [[.25,0],[.45,.03],[.6,-.05]], crown: .075, bowW: .15,
+    lines: [[.72,-.1],[-.62,-.6],[-1.66,-.78]], ry: [1.17,1.22,1.18], wr: .56, win: [[.24,.04,.06,.13],[.06,.5,.12,.22]], doors: [.66,-.7], flare: [.035, .05, null], mirror: null, rim: 'five', black: 1, bulge: .03,
+    bar: { f: [.2,.44,.06,null], r: [.26,.56,.07,null] } },
+  prius: { z0: 1.8, z1: -1.92, W: [[1.8,.6],[1.68,.73],[1.45,.81],[1.0,.86],[-1.3,.86],[-1.7,.83],[-1.92,.75]], sill: .28, sh: [[1.8,.72],[1.45,.86],[1.12,.97],[.6,1.0],[-1,1.07],[-1.92,1.1]], tuck: .08, tum: .09, bowF: .19, bowR: .07, rkF: [[.3,0],[.55,.02],[.72,-.06]], crown: .06, bowW: .14,
+    lines: [[1.14,.02],[-.12,-.16],[-1.02,-.92],[-1.92,-1.42]], ry: [1.35,1.46,1.42,1.3], wr: .6, win: [[.2,.03,.05,.1],[.03,.05,.05,.1],[.1,.4,.1,.16]], doors: [.98,-.16,-1.0], flare: [.02, .035, null], mirror: null, rim: 'multi', black: 1,
+    bar: { f: [.24,.5,.06,null], r: [.3,.64,.07,null] } },
+  mustang: { z0: 2.02, z1: -2.04, W: [[2.02,.78],[1.92,.85],[1.6,.885],[.6,.9],[-.4,.89],[-1.2,.93],[-1.8,.9],[-2.04,.82]], sill: .31, sh: [[2.02,.84],[1.5,.9],[.7,.94],[-.5,.94],[-1.15,1.0],[-1.7,.97],[-2.04,.9]], tuck: .09, tum: .07, bowF: .05, bowR: .03, rkF: [[.35,-.05],[.6,0],[.84,.07]], crown: .05, bowW: .12,
+    lines: [[.68,.2],[-.44,-.48],[-1.62,-.72]], ry: [1.24,1.31,1.27], wr: .6, win: [[.12,.04,.06,.12],[.1,.52,.16,.24]], doors: [.62,-.52], scoop: [1.36,.22], flare: [.025, .04, null], mirror: SIL, rim: 'five', belt: SIL,
+    bar: { f: [.4,.55,.09,SIL], r: [.42,.57,.09,SIL] } },
+  bronco: { z0: 1.88, z1: -1.9, W: [[1.88,.88],[1.8,.93],[1.5,.95],[-1.6,.95],[-1.82,.935],[-1.9,.9]], sill: .52, sh: [[1.88,1.12],[.8,1.17],[-1.9,1.17]], tuck: .05, tum: .035, bowF: .03, bowR: .02, crown: .03, bowW: .04,
+    lines: [[.8,.6],[-.4,-.4],[-1.9,-1.86]], ry: [1.8,1.84,1.82], wr: .84, win: [[.08,.05,.06,.12],[.05,.08,.06,.12]], roof: BLK, clad: [.2, BLK], doors: [.76,-.42], flare: [.1, .085, BLK], mirror: BLK, rim: 'six', black: 1,
+    bar: { f: [.5,.72,.17,BLK], r: [.5,.68,.13,BLK] } },
+  explorer: { z0: 2.0, z1: -2.06, W: [[2.0,.8],[1.88,.88],[1.6,.92],[-1.6,.925],[-1.92,.9],[-2.06,.85]], sill: .42, sh: [[2.0,.98],[1.5,1.05],[.92,1.1],[-2.06,1.12]], tuck: .06, tum: .07, bowF: .07, bowR: .05, crown: .045, bowW: .08,
+    lines: [[.92,.36],[-.18,-.2],[-1.02,-1.0],[-2.06,-1.88]], ry: [1.63,1.69,1.69,1.63], wr: .73, win: [[.12,.04,.05,.1],[.04,.06,.05,.1],[.06,.12,.06,.12]], clad: [.34, hex('#d8c49a')], doors: [.88,-.2,-1.0], flare: [.04, .05, hex('#d8c49a')], mirror: BLK, rim: 'five', black: 1,
+    bar: { f: [.44,.72,.1,hex('#d8c49a')], r: [.44,.7,.1,hex('#d8c49a')] } },
+  transit: { z0: 2.2, z1: -2.38, W: [[2.2,.76],[2.08,.87],[1.8,.945],[1.4,.965],[-2.1,.965],[-2.38,.94]], sill: .38, sh: [[2.2,.98],[1.8,1.12],[1.36,1.25],[.3,1.3],[-2.38,1.3]], tuck: .05, tum: .04, bowF: .13, bowR: .03, rkF: [[.4,0],[.7,.02],[.98,-.04]], crown: .06, bowW: .13,
+    lines: [[1.42,.72],[.32,.3],[-1.0,-1.0],[-2.38,-2.33]], ry: [2.12,2.27,2.3,2.27], wr: .86, win: [[.17,.05,.05,.3],null,null], doors: [1.24,.28,-1.0], flare: [.02, .04, BLK], clad: [.16, BLK], mirror: BLK, rim: 'hub',
+    seat: .74, bar: { f: [.36,.66,.1,BLK], r: [.4,.62,.11,BLK] } }
 };
 
 function buildFrom(k, paint) {
@@ -248,8 +278,8 @@ function buildFrom(k, paint) {
   b.next(); b.tube([-.45, sill(z1)+.02, z1+.4], [-.45, sill(z1)-.02, z1-.1], .045, SIL, 1, 8);
   { const p = C(1)(n-.25, 1); b.next(); b.tube([.3, p[1]+.05, p[2]], [.3, p[1]+.34, p[2]-.16], .009, BLK, 0, 4); }
   // cockpit: seats, wheel, cage and someone brave
-  { const y = sh(0), zd = Math.min(D.lines[1][0]+.42, .16), top = D.ry[1]-.07, xw = D.wr-.09, zh = D.lines[1][0]-.1; b.part = 100; b.box(0, y-.09, (zc+Math.max(zr, -1.7))/2, 2*W(0)-.24, .04, zc-Math.max(zr, -1.7)-.05, [.12,.11,.16]); b.part = 101; { const lean = (zc-D.lines[0][1])/(D.ry[0]-sh(zc)); b.box(0, y+.01, zc-.17-.13*lean-.14, 1.36, .13, .28, [.17,.15,.21]); }
-    for (const x of [-.36, .36]) { b.part = 102; b.blob(x, y+.12, zd-.24, .2, .3, .09, hex('#4a3f58'), 0, 9, 7); b.part = 103; b.blob(x, y+.4, zd-.25, .11, .1, .06, hex('#4a3f58'), 0, 8, 6); }
+  { const y = sh(0), zd = D.seat || Math.min(D.lines[1][0]+.42, .16), top = D.ry[1]-(S.h < 1.5 ? .12 : .07), xw = D.wr-(S.h < 1.5 ? .13 : .09), zh = D.lines[1][0]-.1; b.part = 100; b.box(0, y-.09, (zc+Math.max(zr, -1.7))/2, 2*W(0)-.24, .04, zc-Math.max(zr, -1.7)-.05, [.12,.11,.16]); b.part = 101; { const lean = (zc-D.lines[0][1])/(D.ry[0]-sh(zc)); b.box(0, y+.01, zc-.17-.13*lean-.14, 1.36, .13, .28, [.17,.15,.21]); }
+    for (const x of [-.36, .36]) { b.part = 102; b.blob(x, y+.12, zd-.24, .2, Math.min(.3, top-y-.16), .09, hex('#4a3f58'), 0, 9, 7); b.part = 103; b.blob(x, Math.min(y+.4, top-.11), zd-.25, .11, .1, .06, hex('#4a3f58'), 0, 8, 6); }
     const he = hex(paint === '#fbf7ec' || paint === '#f6e7c1' ? '#e02b22' : '#fbf7ec'), hy0 = Math.min(y+.4, top-.2); b.part = 104; b.blob(.36, y+.07, zd, .2, .2, .14, hex('#2f6fc0'), 0, 10, 7); b.part = 105; b.blob(.36, hy0, zd+.03, .145, .155, .165, he, 1, 12, 9); b.part = 106; b.blob(.36, hy0+.015, zd+.075, .125, .062, .135, [.1,.09,.14], 2, 12, 6); b.part = 107; b.box(.36, hy0+.13, zd+.02, .05, .06, .3, c, 1);
     b.part = 108; const wx = .36, wy = y+.13, wz = zd+.42; for (let i = 0; i < 12; i++) { const P = j => { const a = j/12*TAU; return [wx+Math.cos(a)*.15, wy+Math.sin(a)*.13, wz-Math.sin(a)*.07]; }; b.tube(P(i), P(i+1), .017, BLK, 0, 4); } b.part = 109; for (const e of [-1, 1]) b.tube([wx+e*.17, y+.13, zd+.04], [wx+e*.14, wy+.05, wz-.02], .05, hex('#2f6fc0'), 0, 6);
     b.part = 110; const cg = hex('#ffd23f'); b.pipe([[-xw-.02,y-.05,zh],[-xw,top-.05,zh],[-xw+.08,top,zh],[xw-.08,top,zh],[xw,top-.05,zh],[xw+.02,y-.05,zh]], .026, cg, 1); b.tube([-xw, top-.06, zh], [xw, y, zh], .024, cg, 1); for (const s of [-1, 1]) { const f = C(s); const p = f(.1, .5), q = f(.1, .96); b.pipe([[s*(xw-.02),top-.02,zh],[q[0]-s*.1,q[1]-.09,q[2]-.13],[p[0]-s*.11,p[1]-.03,p[2]-.15]], .024, cg, 1); } }
@@ -321,7 +351,54 @@ const FACES = {
     both((s, l) => { fp(F, rect(s*.46, s*.99, .58, .74), .02, SIL, 1, { nu: 4 }); fp(F, rect(s*.48, s*.985, .6, .72), .03, LMP, 3, { nu: 4 }); fp(l, rect(2.14, 1.84, .6, .72), .02, AMB, 3, { nu: 2, nv: 1 }); fp(Q, rect(s*.99, s*.42, .62, .8), .026, RED, 0, { nu: 4 }); fp(Q, rect(s*.58, s*.44, .64, .78), .033, WHT, 0, { nu: 1, nv: 1 }); fp(l, rect(-1.98, -2.18, .62, .8), .02, RED, 0, { nu: 1, nv: 1 }); fp(l, [[1.0,.5],[-1.0,.5],[-1.0,.545],[1.0,.545]], .018, BLK, 0, { nu: 7, nv: 1 }); });
     fp(Q, rect(-.4, .4, .62, .8), .014, SIL, 1, { nu: 4 }); b.next(); const p = C(1)(.1, .16); b.tube(p, [p[0]+.1,p[1]+.06,p[2]+.06], .02, SIL, 1); b.next(); b.lathe([[.001,-.07],[.05,-.06],[.085,.05]], SIL, 1, 12, 'y', [p[0]+.13,p[1]+.1,p[2]+.1]); b.next(); b.blob(p[0]+.13, p[1]+.15, p[2]+.1, .08, .02, .08, LMP, 3, 10, 5);
     b.next(); b.box(0, 1.475, -.34, .98, .07, .2, BLK); for (const s of [-1, 1]) { b.next(); b.box(s*.27, 1.55, -.34, .42, .1, .17, hex(s > 0 ? '#e02b22' : '#2c82e8'), 3); } b.next(); b.box(0, 1.55, -.34, .1, .1, .17, WHT, 3);
-    fb.q(-.6, .6, .1, .38, .014, BLK, 0, { nu: 6 }); fb.q(-1.3, 1.3, .62, .72, .014, BLK, 0, { nu: 10, nv: 1 }); for (const s of [-1, 1]) { fb.next(); fb.box(s*.3, .56, 2.42, .09, .5, .08, BLK); fb.box(s*.3, .4, 2.36, .07, .07, .16, BLK); } fb.next(); fb.pipe([[-.62,.44,2.38],[-.5,.44,2.45],[.5,.44,2.45],[.62,.44,2.38]], .035, BLK, 0, 7); fb.tube([-.42,.72,2.45], [.42,.72,2.45], .035, BLK, 0, 7); rb.q(-1.3, 1.3, .62, .72, .014, BLK, 0, { nu: 10, nv: 1 }); }
+    fb.q(-.6, .6, .1, .38, .014, BLK, 0, { nu: 6 }); fb.q(-1.3, 1.3, .62, .72, .014, BLK, 0, { nu: 10, nv: 1 }); for (const s of [-1, 1]) { fb.next(); fb.box(s*.3, .56, 2.42, .09, .5, .08, BLK); fb.box(s*.3, .4, 2.36, .07, .07, .16, BLK); } fb.next(); fb.pipe([[-.62,.44,2.38],[-.5,.44,2.45],[.5,.44,2.45],[.62,.44,2.38]], .035, BLK, 0, 7); fb.tube([-.42,.72,2.45], [.42,.72,2.45], .035, BLK, 0, 7); rb.q(-1.3, 1.3, .62, .72, .014, BLK, 0, { nu: 10, nv: 1 }); },
+  supra({ b, c, dk, fb, rb, F, Q, L, rect, both, fp, C, n }) {
+    both((s, l) => { // three round lamps behind a smooth cover
+      fp(F, [[s*.5,.47],[s*.99,.48],[s*.99,.6],[s*.56,.585]], .014, BLK, 0, { nu: 5 }); for (const [u, q] of [[.62,.04],[.78,.048],[.93,.036]]) { b.next(); b.disc(F, s*u, .532, q, .03, LMP, 3, .3, 12); } fp(l, [[1.86,.5],[1.55,.58],[1.4,.7],[1.86,.6]], .016, LMP, 3, { nu: 3 }); fp(l, [[1.5,.44],[1.4,.44],[1.4,.49],[1.5,.49]], .016, AMB, 3, { nu: 1, nv: 1 });
+      for (const u of [.56,.72,.88]) { b.next(); b.disc(Q, s*u, .76, .062, .016, BLK, 0, 0, 14); b.next(); b.disc(Q, s*u, .76, .05, .028, u > .8 ? AMB : RED, 0, .3, 14); } fp(l, [[-.66,.52],[-.98,.5],[-.98,.68],[-.78,.72]], .016, BLK, 0, { nu: 2 }); fp(l, rect(.95, -.9, .26, .31), .018, dk, 1, { nu: 7, nv: 1 });
+      b.next(); b.sheet([0,1,2,3], steps(0, 1, 4), (u, v) => { const e = u < 1 ? u : u > 2 ? 3-u : 1; return [s*(.7+e*.05), .93+v*.42, -1.62-.18*v+(u-1.5)*.09]; }, { col: c, kind: 1 }); });
+    b.next(); b.sheet(steps(-1, 1, 10), [0,1,2,3], (u, v) => { const e = v < 1 ? v : v > 2 ? 3-v : 1; return [u*.8, 1.34+.05*(1-u*u)+(v > 1.4 ? .035 : -.01)*e, -1.8+(v-1.5)*.13]; }, { col: c, kind: 1 });
+    fp(Q, rect(-.46, .46, .7, .82), .012, BLK, 0, { nu: 6, nv: 1 }); b.next(); b.disc(F, 0, .56, .04, .018, SIL, 1, .3, 12); b.next(); b.lathe([[.001,0],[.085,0],[.09,.2],[.075,.2],[.07,.04]], SIL, 1, 14, 'z', [-.5,.3,-2.12]);
+    fb.next(); fb.patch(fb.P, [[-.4,.16],[.4,.16],[.5,.84],[-.5,.84]], .012, BLK, 0, { nu: 7 }); for (const s of [-1, 1]) { fb.next(); fb.patch(fb.P, [[s*.62,.2],[s*1.02,.22],[s*1.0,.7],[s*.66,.8]], .012, BLK, 0, { nu: 3 }); } for (const v of [.4,.62]) fb.q(-.44, .44, v-.03, v+.03, .02, DRK, 1, { nu: 6, nv: 1 }); rb.q(-.8, .8, .02, .26, .012, BLK, 0, { nu: 8 }); },
+  prius({ b, c, dk, fb, rb, F, Q, L, rect, both, fp, C, Rf, n, wrr }) {
+    fp(F, rect(-.36, .36, .6, .63), .012, BLK, 0, { nu: 6, nv: 1 }); b.next(); b.disc(F, 0, .655, .055, .024, hex('#2c6fc0'), 1, .3, 14); b.next(); b.disc(F, 0, .655, .035, .034, SIL, 1, .3, 12);
+    both((s, l) => { fp(F, [[s*.6,.54],[s*.99,.56],[s*.99,.71],[s*.68,.68]], .016, SIL, 1, { nu: 4 }); fp(F, [[s*.65,.565],[s*.98,.58],[s*.98,.695],[s*.71,.665]], .026, LMP, 3, { nu: 4 }); fp(l, [[1.79,.56],[1.5,.68],[1.26,.86],[1.79,.7]], .016, LMP, 3, { nu: 4 }); fp(l, [[1.46,.7],[1.36,.75],[1.26,.85],[1.4,.8]], .024, AMB, 3, { nu: 1, nv: 1 });
+      const f = C(s); fp(f, [[n-.24,.02],[n-.01,.0],[n-.01,.5],[n-.12,.5]], .018, RED, 0, { nu: 2, nv: 4 }); fp(Q, rect(s*.99, s*.76, .8, 1.08), .026, RED, 0, { nu: 2, nv: 3 }); fp(Q, rect(s*.97, s*.78, .9, .97), .034, WHT, 0, { nu: 1, nv: 1 }); fp(l, rect(.95, -.95, .4, .44), .016, dk, 1, { nu: 7, nv: 1 }); });
+    // sun panels on the roof and a lip across the hatch
+    fp(Rf, rect(-.62, .62, 1.9, 2.72), .01, hex('#1b2c52'), 1, { nu: 6, nv: 5 }); for (const u of [-.31, 0, .31]) fp(Rf, rect(u-.012, u+.012, 1.92, 2.7), .016, SIL, 0, { nu: 1, nv: 5 }); for (const k of [2.16, 2.44]) fp(Rf, rect(-.6, .6, k-.012, k+.012), .016, SIL, 0, { nu: 6, nv: 1 });
+    fp((u, t) => wrr(u, t), rect(-.94, .94, .1, .2), .03, c, 1, { nu: 8, nv: 1 }); fp(Q, rect(-.34, .34, .84, .88), .022, SIL, 1, { nu: 4, nv: 1 }); b.next(); b.disc(Q, 0, .98, .045, .02, hex('#2c6fc0'), 1, .3, 12);
+    fb.q(-.6, .6, .1, .5, .012, BLK, 0, { nu: 7 }); for (const v of [.24,.38]) fb.q(-.58, .58, v-.02, v+.02, .02, DRK, 1, { nu: 7, nv: 1 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.86, .36, .055, .018, LMP, 3, .3, 10); } rb.q(-.7, .7, .02, .3, .014, BLK, 0, { nu: 7 }); },
+  mustang({ b, c, fb, rb, h, F, Q, L, T, C, Rf, rect, both, fp, n, zc, wrr }) {
+    // the wide black mouth, a running horse of a badge and one round lamp each side
+    fp(F, rect(-.72, .72, .56, .82), .012, SIL, 1, { nu: 8 }); fp(F, rect(-.69, .69, .58, .8), .02, BLK, 0, { nu: 8 }); fp(F, rect(-.6, .6, .68, .7), .032, SIL, 1, { nu: 7, nv: 1 }); fp(F, [[-.14,.66],[.12,.655],[.16,.735],[-.1,.72]], .045, SIL, 1, { nu: 3, nv: 1 }); for (const s of [-1, 1]) { b.next(); b.disc(F, s*.52, .69, .055, .045, LMP, 3, .3, 12); }
+    both((s, l) => { b.next(); b.disc(F, s*.86, .69, .105, .03, SIL, 1, 0, 18); b.next(); b.disc(F, s*.86, .69, .085, .045, LMP, 3, .35, 18); fp(l, rect(1.98, 1.82, .6, .68), .018, AMB, 3, { nu: 1, nv: 1 }); for (const u of [.52,.66,.8]) fp(Q, rect(s*(u-.045), s*(u+.045), .66, .84), .026, RED, 0, { nu: 1, nv: 2 });
+      fp(l, [[-.62,.72],[-1.0,.8],[-1.0,.88],[-.7,.88]], .022, BLK, 0, { nu: 2 }); fp(l, [[.62,.62],[-.6,.6],[-.6,.625],[.62,.645]], .018, SIL, 1, { nu: 6, nv: 1 }); fp(l, rect(.95, -.85, .34, .4), .018, WHT, 0, { nu: 7, nv: 1 }); fp(l, rect(.95, -.85, .42, .435), .018, WHT, 0, { nu: 7, nv: 1 }); const f = C(s); for (let i = 0; i < 4; i++) fp(f, [[1.56+i*.1,.2],[1.6+i*.1,.2],[1.6+i*.09,.66-i*.1],[1.56+i*.09,.7-i*.1]], .02, BLK, 0, { nu: 1, nv: 2 }); });
+    // two stripes from nose to tail
+    const WH = hex('#fbf7ec'); for (const s of [-1, 1]) { h.next(); h.patch(T, rect(s*.08, s*.27, 1.98, zc+.02), .02, WH, 1, { nu: 2, nv: 8 }); fp(Rf, rect(s*.1, s*.34, .06, n-.06), .008, WH, 1, { nu: 2, nv: 8 }); fp((u, z) => T(u, z), rect(s*.08, s*.27, -1.66, -1.98), .012, WH, 1, { nu: 2, nv: 3 }); }
+    b.next(); b.disc(Q, 0, .75, .075, .024, SIL, 1, .2, 14); for (let i = 0; i < 5; i++) fp((u, t) => wrr(u, t), rect(-.8, .8, .14+i*.16, .2+i*.16), .035, BLK, 0, { nu: 5, nv: 1 }); for (const s of [-1, 1]) { b.next(); b.lathe([[.001,0],[.045,0],[.05,.16],[.035,.16]], SIL, 1, 10, 'z', [s*.55,.33,-2.16]); rb.next(); rb.tube([s*.4,.42,-2.14], [s*.4,.66,-2.15], .025, SIL, 1); fb.next(); fb.tube([s*.4,.42,2.15], [s*.4,.66,2.16], .025, SIL, 1); } },
+  bronco({ b, c, fb, rb, h, F, Q, L, C, Rf, T, rect, both, fp, n }) {
+    // one wide grille bar holding both round lamps
+    fp(F, rect(-.98, .98, .78, 1.06), .02, BLK, 0, { nu: 9 }); fp(F, rect(-.62, .62, .885, .955), .035, WHT, 1, { nu: 6, nv: 1 }); for (let i = -5; i <= 5; i++) { fp(F, rect(i*.105-.012, i*.105+.012, .8, .87), .032, DRK, 1, { nu: 1, nv: 1 }); fp(F, rect(i*.105-.012, i*.105+.012, .97, 1.04), .032, DRK, 1, { nu: 1, nv: 1 }); }
+    both((s, l) => { b.next(); b.disc(F, s*.78, .92, .125, .035, WHT, 1, 0, 20); b.next(); b.disc(F, s*.78, .92, .1, .05, LMP, 3, .35, 18); fp(F, rect(s*.68, s*.88, .908, .932), .085, WHT, 3, { nu: 1, nv: 1 }); fp(l, rect(1.86, 1.72, .84, 1.0), .018, AMB, 3, { nu: 1, nv: 1 }); fp(Q, rect(s*.98, s*.82, .8, 1.12), .026, RED, 0, { nu: 1, nv: 2 }); fp(Q, rect(s*.95, s*.85, .9, 1.0), .034, WHT, 0, { nu: 1, nv: 1 });
+      b.next(); b.box(s*.98, .48, .02, .16, .07, 1.5, BLK); fp(l, [[.74,.78],[-1.86,.86],[-1.86,.93],[.74,.85]], .012, WHT, 1, { nu: 9, nv: 1 }); fp(l, [[.74,.72],[-1.86,.8],[-1.86,.83],[.74,.75]], .012, hex('#ff8424'), 1, { nu: 9, nv: 1 }); h.next(); h.box(s*.62, T(.7, 1.74)[1]+.05, 1.72, .05, .09, .16, BLK);
+      b.next(); b.tube([s*.72,1.94,.4], [s*.72,1.94,-1.7], .028, BLK); for (const z of [.35,-.65,-1.65]) b.tube([s*.72,1.8,z], [s*.72,1.94,z], .022, BLK, 0, 4); });
+    b.next(); b.box(0, 1.98, .56, 1.3, .1, .09, BLK); for (let i = -4; i <= 4; i++) { b.next(); b.box(i*.14, 1.98, .61, .1, .06, .02, hex('#ffe9a0'), 3); } b.next(); b.box(0, 2.0, -.9, 1.1, .1, .75, hex('#7a5a3c')); for (const z of [-.65,-1.15]) { b.next(); b.box(0, 2.06, z, 1.12, .02, .06, hex('#e02b22')); }
+    fb.q(-.5, .5, .16, .5, .014, DRK, 0, { nu: 5 }); for (const s of [-1, 1]) { fb.next(); fb.box(s*.72, .62, 2.09, .16, .12, .05, hex('#ffe9a0'), 3); fb.next(); fb.tube([s*.4,.54,2.06], [s*.4,.54,2.18], .032, RED, 1); } fb.next(); fb.box(0, .74, 2.02, .8, .1, .1, BLK); const sp = b.spare = new Builder(); tyre(sp, .1, 1.12, -2.08, .44, .24); },
+  explorer({ b, c, fb, rb, F, Q, L, rect, both, fp, C, sh }) {
+    fp(F, rect(-.52, .52, .76, .93), .018, SIL, 1, { nu: 6 }); fp(F, rect(-.49, .49, .78, .91), .026, BLK, 0, { nu: 6 }); for (const y of [.815,.845,.875]) fp(F, rect(-.48, .48, y-.006, y+.006), .036, SIL, 1, { nu: 6, nv: 1 }); b.next(); b.disc(F, 0, .845, .07, .05, hex('#24509a'), 1, .3, 14);
+    both((s, l) => { fp(F, rect(s*.56, s*.97, .77, .93), .02, SIL, 1); fp(F, rect(s*.585, s*.95, .785, .915), .03, LMP, 3); fp(l, rect(1.98, 1.78, .78, .92), .018, AMB, 3, { nu: 2, nv: 1 }); fp(Q, rect(s*.99, s*.8, .8, 1.08), .028, RED, 0, { nu: 1, nv: 2 }); fp(Q, rect(s*.97, s*.82, .88, .95), .035, WHT, 0, { nu: 1, nv: 1 }); fp(l, rect(-1.88, -2.04, .8, 1.08), .018, RED, 0, { nu: 1, nv: 2 }); fp(l, rect(1.7, -1.8, .665, .69), .016, SIL, 1, { nu: 12, nv: 1 });
+      b.next(); b.tube([s*.62,1.78,.1], [s*.62,1.78,-1.75], .022, SIL, 1); for (const z of [.05,-.8,-1.7]) b.tube([s*.62,1.69,z], [s*.62,1.78,z], .02, SIL, 1, 4); b.next(); b.box(s*.95, .44, .02, .14, .05, 1.6, BLK); });
+    // a kayak on the roof: this one was on its way to the lake
+    for (const z of [-.35,-1.35]) { b.next(); b.tube([-.62,1.79,z], [.62,1.79,z], .022, SIL, 1); } b.next(); b.sheet(steps(0, 1, 12), steps(0, 1, 12), (t, a) => { const w = Math.sin(Math.PI*Math.min(1, Math.max(0, t)))**.6, q = a*TAU; return [.1+Math.cos(q)*.27*w, 1.9+Math.sin(q)*.14*w+.1*(2*t-1)**2, 1.05-t*3.0]; }, { col: hex('#ff8424'), kind: 1 }); b.next(); b.blob(.1, 2.01, -.4, .13, .05, .34, BLK, 0, 12, 6);
+    fp(Q, rect(-.42, .42, .9, .94), .024, SIL, 1, { nu: 4, nv: 1 }); fb.q(-.5, .5, .1, .42, .012, BLK, 0, { nu: 6 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.76, .4, .06, .018, LMP, 3, .3, 10); } fb.q(-1.2, 1.2, .8, .9, .012, BLK, 0, { nu: 10, nv: 1 }); rb.q(-1.2, 1.2, .8, .92, .012, BLK, 0, { nu: 10, nv: 1 }); },
+  transit({ b, c, fb, rb, F, Q, L, T, rect, both, fp, C, Rf, sh, n }) {
+    fp(F, [[-.6,.72],[.6,.72],[.68,.9],[-.68,.9]], .016, BLK, 0, { nu: 7 }); for (const y of [.77,.82,.87]) fp(F, rect(-.6, .6, y-.01, y+.01), .028, SIL, 1, { nu: 6, nv: 1 }); b.next(); b.disc(F, 0, .82, .08, .04, hex('#24509a'), 1, .3, 14);
+    both((s, l) => { fp(F, [[s*.68,.7],[s*.99,.72],[s*.99,.96],[s*.76,.94]], .018, BLK, 0, { nu: 3 }); fp(F, [[s*.72,.73],[s*.98,.745],[s*.98,.94],[s*.79,.92]], .028, LMP, 3, { nu: 3 }); fp(l, [[2.18,.74],[1.92,.84],[1.78,1.04],[2.18,.94]], .018, LMP, 3, { nu: 3 }); fp(l, rect(1.72, 1.6, .86, .92), .018, AMB, 3, { nu: 1, nv: 1 }); fp(Q, rect(s*.99, s*.86, .74, 1.24), .026, RED, 0, { nu: 1, nv: 3 }); fp(Q, rect(s*.98, s*.87, .9, 1.0), .034, AMB, 0, { nu: 1, nv: 1 });
+      fp(l, rect(-.98, -2.3, 1.0, 1.03), .016, DRK, 0, { nu: 6, nv: 1 }); fp(l, rect(.26, -1.0, .52, .56), .016, BLK, 0, { nu: 6, nv: 1 });
+      // big friendly parcel on the side
+      const f = C(s), K = hex('#e0a860'); fp(f, [[1.32,.12],[2.62,.12],[2.62,.8],[1.32,.8]], .012, hex('#fbf7ec'), 1, { nu: 8, nv: 4 }); fp(f, [[1.6,.2],[2.3,.2],[2.3,.7],[1.6,.7]], .02, K, 0, { nu: 6, nv: 3 }); fp(f, [[1.89,.2],[2.01,.2],[2.01,.7],[1.89,.7]], .028, RED, 0, { nu: 1, nv: 3 }); fp(f, [[1.6,.42],[2.3,.42],[2.3,.5],[1.6,.5]], .028, RED, 0, { nu: 6, nv: 1 }); b.next(); b.blob(...f(1.88, .76), .05, .06, .1, RED, 0, 8, 5); b.next(); b.blob(...f(2.02, .76), .05, .06, .1, RED, 0, 8, 5); });
+    fp(Q, rect(-.012, .012, .66, 1.28), .014, BLK, 0, { nu: 1, nv: 3 }); b.next(); b.box(.14, 1.0, -2.44, .06, .18, .04, BLK); fp(Rf, rect(-.5, .5, 1.5, 1.8), .02, WHT, 0, { nu: 4, nv: 2 });
+    fb.q(-.62, .62, .1, .5, .014, DRK, 0, { nu: 6 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.86, .4, .065, .02, LMP, 3, .3, 10); } rb.q(-.6, .6, .55, .92, .014, DRK, 0, { nu: 5, nv: 1 }); }
 };
 
 const carCache = new Map();
