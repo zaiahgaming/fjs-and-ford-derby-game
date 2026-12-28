@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Crumple derby</title>
-<meta name="claude:search" content="A cel-shaded 3D driving and demolition derby game with Toyotas and Fords. Explore an open-world island with races, jumps and collectibles, or ram rivals in five derby arenas until one car is left. Solo, split screen or online with a room code. Comic book look with ink outlines, halftone shadows and crash words. Keyboard, touch and gamepad. Also: car crash game, smash-up derby, open world racing.">
+<meta name="claude:search" content="A cel-shaded 3D driving and demolition derby game with Toyotas and Fords. Explore an open-world island with a city, town, farm, mountain and desert, traffic, races, jumps and collectibles, or ram rivals in five derby arenas until one car is left. Solo, split screen or online with a room code. Comic book look with ink outlines, halftone shadows and crash words. Keyboard, touch and gamepad. Also: car crash game, smash-up derby, open world racing.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Knewave&display=swap">
 <style>
@@ -25,7 +25,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #cars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#cars button{font-size:14px;line-height:1.1;padding:5px 2px;min-height:52px}
 #arenas{display:grid;gap:6px}#arenas button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;padding:3px 12px}#arenas b{font-size:17px}#arenas span{font-weight:500;font-size:14px;text-align:end}
-#tabs button{min-height:40px;border-radius:10px}#netbox{display:grid;gap:8px}#netbox .row input{flex:1;height:44px;border:3px solid var(--ink);border-radius:10px;background:#fff;padding:0 10px;width:0}#n-code{text-transform:uppercase;letter-spacing:.12em}#n-in,#n-on{display:grid;gap:8px}#n-show{font:400 34px/1 Knewave,Impact,sans-serif;letter-spacing:.06em}#n-msg:empty{display:none}#n-msg{font-weight:700;color:#a8160f}
+#tabs button{min-height:40px;border-radius:10px}#netbox{display:grid;gap:8px}#netbox .row input{flex:1;height:44px;border:3px solid var(--ink);border-radius:10px;background:#fff;padding:0 10px;width:0}#n-code{text-transform:uppercase;letter-spacing:.12em}#n-in,#n-on{display:grid;gap:8px}#n-show{font:400 34px/1 Knewave,Impact,sans-serif;letter-spacing:.06em}#n-msg:empty,#n-bad:empty{display:none}#n-bad{font-weight:700;color:var(--red)}#n-name[aria-invalid=true]{border-color:var(--red)}#n-msg{font-weight:700;color:#a8160f}
 #stats{display:grid;gap:3px}#stats li{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;font-size:15px}
 i{font-style:normal}i:has(>u){display:block;height:11px;border:2.5px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden}u{display:block;height:100%;background:var(--red);text-decoration:none}
 #stats u{background:var(--teal)}
@@ -46,6 +46,7 @@ i{font-style:normal}i:has(>u){display:block;height:11px;border:2.5px solid var(-
 .pow{position:absolute;left:0;top:0;width:210px;height:150px;display:grid;place-items:center;visibility:hidden;will-change:transform}.pow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pow path{stroke:var(--ink);stroke-width:7;stroke-linejoin:round;fill:var(--red)}.pow path+path{stroke:none;fill:var(--sun)}.k1 path{fill:#ff8424}.k1 path+path{fill:var(--paper)}.k2 path{fill:#2c82e8}.k2 path+path{fill:var(--sun)}
 .pow b{position:relative;font-size:36px;color:var(--red);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;white-space:nowrap}.k1 b,.k2 b{color:#fff}
+.bub{position:absolute;left:0;top:0;visibility:hidden;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:1px 10px 3px;font:400 19px/1.2 Knewave,Impact,sans-serif;color:var(--ink);white-space:nowrap;will-change:transform}.bub:after{content:'';position:absolute;left:50%;bottom:-9px;width:11px;height:11px;margin-left:-8px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(12deg,12deg)}body[data-s=end] #fx .bub{display:none}
 .tag{position:absolute;left:0;top:0;visibility:hidden;display:flex;align-items:center;will-change:transform}.tag span{font:400 16px/1.35 Knewave,Impact,sans-serif;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;border:2.5px solid var(--ink);border-radius:7px;padding:0 6px}.tag i{width:46px;margin-left:-3px}.tag.ally u{background:var(--teal)}
 .sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 36px));max-height:calc(100% - 30px);overflow:auto;padding:20px;display:grid;gap:14px;text-align:center}.sheet h2{font-size:clamp(36px,9vw,52px);line-height:1.02;color:var(--red)}
 #result{top:auto;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,0)}
@@ -89,7 +90,7 @@ body:not([data-h=world]) #mbtn{display:none}.touch #stick{display:block;position
         <div class="three" role="group" aria-label="Players"><button type="button" data-who="solo">Just me</button><button type="button" data-who="split">Split screen</button><button type="button" data-who="online">Online</button></div>
         <p id="splitkeys" class="keys">Player 1: WASD, left Shift to boost, Space to slide. Player 2: arrows, right Shift to boost, Enter to slide. A gamepad drives player 2; with two, you get one each.</p>
         <div id="netbox" hidden>
-          <div id="n-in"><div class="row"><label for="n-name">Your name</label><input id="n-name" maxlength="14" autocomplete="off" placeholder="Player"></div><button type="button" id="n-make">Make a room</button><div class="row"><input id="n-code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code" placeholder="CODE"><button type="button" id="n-join">Join room</button></div></div>
+          <div id="n-in"><div class="row"><label for="n-name">Your name</label><input id="n-name" maxlength="14" autocomplete="off" placeholder="Player" aria-describedby="n-bad"></div><p id="n-bad" role="status"></p><button type="button" id="n-make">Make a room</button><div class="row"><input id="n-code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code" placeholder="CODE"><button type="button" id="n-join">Join room</button></div></div>
           <div id="n-on"><div class="row"><span id="n-show"></span><button type="button" id="n-copy">Copy code</button><button type="button" id="n-leave">Leave</button></div><ul id="n-list"></ul><p id="n-help" class="keys"></p></div>
           <p id="n-msg" role="status"></p>
         </div>
@@ -123,6 +124,10 @@ body:not([data-h=world]) #mbtn{display:none}.touch #stick{display:block;position
 <script src="cars.js"></script>
 <script src="gfx.js"></script>
 <script src="places.js"></script>
+<script src="kit.js"></script>
+<script src="island.js"></script>
+<script src="words.js"></script>
 <script src="net.js"></script>
+<script src="folk.js"></script>
 <script src="game.js"></script>
 </body></html>

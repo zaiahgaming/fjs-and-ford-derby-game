@@ -11,9 +11,12 @@ const Net = (() => {
   const num = (v, lo, hi, d = 0) => typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : d, str = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e]/g, '').slice(0, n) : '', arr = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
   const carA = c => { const a = arr(c, 15).map(x => num(x, -2000, 2000)); while (a.length < 15) a.push(0); return a; };
   function clean(s) {
-    if (!s || typeof s !== 'object') return null; const o = { q: num(s.q, 0, 1e15), n: str(s.n, 14) || 'Someone', k: KINDS.includes(s.k) ? s.k : 'fj', p: num(s.p, 0, PAINTS.length-1)|0, u: str(s.u, 2).replace(/\D/g, '') || '00', w: ['w','d'].includes(s.w) ? s.w : 'm', h: num(s.h, 0, 1e14), i: num(s.i, 0, 1e9)|0, c: carA(s.c) };
+    if (!s || typeof s !== 'object') return null; const o = { q: num(s.q, 0, 1e15), n: (q => q && nameOk(q) ? q : 'Player')(str(s.n, 14).trim()), k: KINDS.includes(s.k) ? s.k : 'fj', p: num(s.p, 0, PAINTS.length-1)|0, u: str(s.u, 2).replace(/\D/g, '') || '00', w: ['w','d'].includes(s.w) ? s.w : 'm', h: num(s.h, 0, 1e14), i: num(s.i, 0, 1e9)|0, c: carA(s.c) };
     if (o.h && s.m && typeof s.m === 'object') o.m = { id: num(s.m.id, 1, 1e9)|0, arena: str(s.m.arena, 8), mode: s.m.mode === 'team' ? 'team' : 'all', ph: num(s.m.ph, 0, 2, 1)|0, r: arr(s.m.r, 16).map(r => ({ o: r && r.o ? str(r.o, 64) : '', k: r && KINDS.includes(r.k) ? r.k : 'fj', p: num(r && r.p, 0, PAINTS.length-1)|0, u: str(r && r.u, 2).replace(/\D/g, '') || '00' })) };
-    if (o.h && s.a) o.a = arr(s.a, 16).map(carA); return o;
+    if (o.h && s.a) o.a = arr(s.a, 16).map(carA);
+    // islanders' cars, driven by the host's page
+    if (o.h && s.t) o.t = arr(s.t, 8).map((v, i) => { const q = arr(v, 11).map(x => num(x, -2000, 2000)); while (q.length < 11) q.push(0); return { o: 'T'+i, k: ALLK[clamp(q[0]|0, 0, ALLK.length-1)], p: clamp(q[1]|0, 0, PAINTS.length-1), u: String(clamp(q[2]|0, 0, 99)).padStart(2, '0'), c: carA([...q.slice(3, 10), 100, q[10], -1, 0]) }; });
+    return o;
   }
   function hear(all) { // all: Map of id to raw state, everyone but me
     let news = false; for (const id of [...N.peers.keys()]) if (!all.has(id)) { N.peers.delete(id); news = true; }
@@ -42,10 +45,10 @@ const Net = (() => {
     let last = performance.now(); c.on('data', d => { last = performance.now(); if (d && d.full) return drop('That room is full.'); if (!d || !d.all || typeof d.all !== 'object') return; const m = new Map(Object.entries(d.all).slice(0, MAX)); m.delete(N.me); hear(m); }); c.on('close', () => { if (!gone) drop('The host left, so the room has closed.'); });
     return { send(s) { if (c.open) try { c.send(s); } catch (e) {} if (performance.now()-last > 12000) drop('Lost touch with the host.'); }, close() { gone = true; peer.destroy(); } };
   }
-  const mk = (code, host) => inClaude() ? roomCarrier(code) : peerCarrier(code, host), AZ = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const mk = (code, host) => inClaude() ? roomCarrier(code) : peerCarrier(code, host), AZ = 'BCDFGHJKMNPQRTVWXYZ2346789';
   N.open = async (host, code) => {
     N.leave(); N.me = ''; N.host = host; if (!host) { code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 5) throw new Error('Room codes have five letters or numbers.'); }
-    for (let k = 0; ; k++) { if (host) code = Array.from({ length: 5 }, () => AZ[Math.random()*AZ.length|0]).join(''); try { carrier = await mk(code.toLowerCase(), host); break; } catch (e) { if (host && e.message === 'taken' && k < 4) continue; throw e; } }
+    for (let k = 0; ; k++) { if (host) code = Array.from({ length: 5 }, () => AZ[Math.random()*AZ.length|0]).join(''); if (host && !nameOk(code)) continue; try { carrier = await mk(code.toLowerCase(), host); break; } catch (e) { if (host && e.message === 'taken' && k < 4) continue; throw e; } }
     N.code = code; N.state.h = host ? Date.now() : undefined; const beat = () => { if (!carrier) return; const s = { q: ++seq + Date.now()*1 }; for (const k in N.state) if (N.state[k] !== undefined) s[k] = N.state[k]; carrier.send(s); }; timer = setInterval(beat, 55); beat();
     if (!host) { for (let i = 0; i < 50 && !N.hostId; i++) await new Promise(r => setTimeout(r, 100)); if (!N.hostId) { N.leave(); throw new Error('No room with that code. Check it with whoever made it.'); } }
     N.on = true; if (N.change) N.change();
