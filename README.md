@@ -2,6 +2,8 @@
 
 Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive around an open island, find a derby, and be the last car running.
 
+**[Play it here](https://zaiahgaming.github.io/fjs-and-ford-derby-game/)**
+
 ## What's in it
 
 - **8 cars:** Toyota FJ, 100 Series, Sienna, Highlander and Tacoma; Ford Focus, F-150 and Crown Victoria
