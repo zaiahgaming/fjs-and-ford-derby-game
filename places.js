@@ -41,9 +41,34 @@ function paintFloor(a) {
     c.strokeStyle = '#fbf3df'; c.lineWidth = .45*s; c.setLineDash([2.2*s, 1.4*s]); c.beginPath(); c.arc(X(0), Z(0), 5.4*s, 0, 7); c.stroke();
   });
 }
+/* ---------- who lives here ----------
+   A cross-section of the United States. Shares: 2020 Census. Skin: the lightness and colour ranges (CIELAB
+   L*, a*, b*) read with a skin colour meter from US volunteers, by the group each person said they
+   belong to (Identity and Data Sciences Laboratory, skin tone talk, EAB 2023: mdtf.org). Every colour is
+   then brightened by the same amount, as a camera's exposure would. We found no ranges for Native,
+   Pacific Islander or multiracial volunteers, so theirs are estimates from where the four groups overlap. */
+const GROUPS = [
+  { n: 'White', share: 57.8, L: [48,65], a: [6,26], b: [6,21], hair: ['#5a3a24','#7a4e2c','#3a2618','#c9953f','#e0b45a','#a34a22','#b9b4b8'], v: [0,1,1,2,2,3,6,7,7] },
+  { n: 'Hispanic', share: 18.7, L: [36,63], a: [7,21], b: [7,24], hair: ['#21160f','#2e1c12','#3a2618','#5a3a24','#8f8a90'], v: [0,1,1,2,2,3,4,6,7] },
+  { n: 'Black', share: 12.1, L: [24,60], a: [6,21], b: [6,27], hair: ['#17100d','#1d1410','#2a1a12','#17100d','#8f8a90'], v: [0,1,4,4,4,5,5,6] },
+  { n: 'Asian', share: 6, L: [41,63], a: [8,21], b: [8,25], hair: ['#14101a','#1b141a','#2a1c18','#8f8a90'], v: [0,1,1,2,2,6,7,7] },
+  { n: 'Multiracial', share: 4.1, L: [36,63], a: [8,21], b: [8,21], hair: ['#21160f','#3a2618','#5a3a24'], v: [0,1,2,4,5,6,7] },
+  { n: 'Native', share: 1.3, L: [41,60], a: [8,21], b: [8,21], hair: ['#17100d','#21160f'], v: [0,1,2,2,5] } ];
+function labRGB(L, a, b, gain = 2) {
+  const y = (L+16)/116, f = t => t > 6/29 ? t*t*t : (t-4/29)*108/841, X = .9505*f(y+a/500), Y = f(y), Z = 1.089*f(y-b/200);
+  return [3.2406*X-1.5372*Y-.4986*Z, -.9689*X+1.8758*Y+.0415*Z, .0557*X-.2040*Y+1.0570*Z].map(v => { v = clamp(v*gain, 0, 1); return v < .0031308 ? v*12.92 : 1.055*v**(1/2.4)-.055; });
+}
+function populace(n, r) { // n people in Census proportions, shuffled
+  const tot = GROUPS.reduce((s, g) => s+g.share, 0), some = q => q[r()*q.length|0], out = []; let c = 0;
+  for (const g of GROUPS) { c += g.share/tot*n; while (out.length < Math.round(c)) { const m = () => (r()+r())/2, at = (q, t) => q[0]+(q[1]-q[0])*t; out.push({ g: g.n, skin: labRGB(at(g.L, m()), at(g.a, m()), at(g.b, m())), hair: hex(some(g.hair)), legs: hex(some(['#3a4f86','#4a3f58','#8a5a34','#2f6f6a','#c9b48a','#5b6170'])), v: some(g.v) }); } }
+  for (let i = out.length; i-- > 1;) { const j = r()*(i+1)|0; [out[i], out[j]] = [out[j], out[i]]; } return out;
+}
+function lookOf(g, n) { for (const k of ['aSkin', 'aHair', 'aLegs']) g.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(n*3), 3)); }
+function setLook(g, i, p) { g.attributes.aSkin.setXYZ(i, ...p.skin); g.attributes.aHair.setXYZ(i, ...p.hair); g.attributes.aLegs.setXYZ(i, ...p.legs); }
 function crowdAt(spots, parent) {
-  const cb = new Builder(); cb.part = 1; cb.box(0, .42, 0, .5, .62, .34, [-1,0,0]); cb.part = 2; for (const s of [-1, 1]) cb.box(s*.33, .55, .02, .13, .46, .16, [-1,0,0]); cb.part = 3; cb.blob(0, .95, 0, .21, .22, .21, hex('#d99a6c'), 0, 7, 5);
-  const m = new THREE.InstancedMesh(cb.geo(), toon(.55, { def: { CROWD: 1 } }), spots.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion();
+  const cb = new Builder(); cb.part = 1; cb.box(0, .42, 0, .5, .62, .34, [-1,0,0]); cb.part = 2; for (const s of [-1, 1]) { cb.box(s*.33, .66, .02, .14, .2, .17, [-1,0,0]); cb.box(s*.33, .43, .02, .12, .28, .15, [-2,0,0], 5); } cb.part = 3; cb.blob(0, .96, 0, .23, .24, .22, [-2,0,0], 5, 8, 6); cb.part = 4; cb.blob(0, 1.06, -.06, .25, .19, .22, [-3,0,0], 0, 8, 5);
+  const geo = cb.geo(), who = populace(spots.length, Math.random); lookOf(geo, spots.length); who.forEach((p, i) => setLook(geo, i, p));
+  const m = new THREE.InstancedMesh(geo, toon(.55, { def: { CROWD: 1 } }), spots.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion();
   spots.forEach(([x, y, z, ry], i) => { const s = rnd(1, 1.3); M.compose(sP.set(x, y, z), Q.setFromAxisAngle(UPV, ry), sS.set(s, s, s)); m.setMatrixAt(i, M); m.setColorAt(i, new THREE.Color(...hex(pick(PEOPLE)))); });
   m.frustumCulled = false; m.receiveShadow = false; parent.add(m);
 }

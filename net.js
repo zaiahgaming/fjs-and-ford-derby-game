@@ -9,10 +9,10 @@ const Net = (() => {
   const wait = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
   // whatever arrives was written by someone else's page: keep only plain numbers and short strings
   const num = (v, lo, hi, d = 0) => typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : d, str = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e]/g, '').slice(0, n) : '', arr = (v, n) => Array.isArray(v) ? v.slice(0, n) : [];
-  const carA = c => { const a = arr(c, 15).map(x => num(x, -2000, 2000)); while (a.length < 15) a.push(0); return a; };
+  const carA = c => { const a = arr(c, 17).map(x => num(x, -2000, 2000)); while (a.length < 17) a.push(0); return a; };
   function clean(s) {
     if (!s || typeof s !== 'object') return null; const o = { q: num(s.q, 0, 1e15), n: (q => q && nameOk(q) ? q : 'Player')(str(s.n, 14).trim()), k: KINDS.includes(s.k) ? s.k : 'fj', p: num(s.p, 0, PAINTS.length-1)|0, u: str(s.u, 2).replace(/\D/g, '') || '00', w: ['w','d'].includes(s.w) ? s.w : 'm', h: num(s.h, 0, 1e14), i: num(s.i, 0, 1e9)|0, c: carA(s.c) };
-    if (o.h && s.m && typeof s.m === 'object') o.m = { id: num(s.m.id, 1, 1e9)|0, arena: str(s.m.arena, 8), mode: s.m.mode === 'team' ? 'team' : 'all', ph: num(s.m.ph, 0, 2, 1)|0, r: arr(s.m.r, 16).map(r => ({ o: r && r.o ? str(r.o, 64) : '', k: r && KINDS.includes(r.k) ? r.k : 'fj', p: num(r && r.p, 0, PAINTS.length-1)|0, u: str(r && r.u, 2).replace(/\D/g, '') || '00' })) };
+    if (o.h && s.m && typeof s.m === 'object') o.m = { id: num(s.m.id, 1, 1e9)|0, arena: ARENAS.some(a => a.id === s.m.arena) ? s.m.arena : 'bowl', rc: RACES[s.m.rc] ? s.m.rc : -1, mode: s.m.mode === 'team' ? 'team' : 'all', ph: num(s.m.ph, 0, 2, 1)|0, r: arr(s.m.r, 16).map(r => ({ o: r && r.o ? str(r.o, 64) : '', k: r && KINDS.includes(r.k) ? r.k : 'fj', p: num(r && r.p, 0, PAINTS.length-1)|0, u: str(r && r.u, 2).replace(/\D/g, '') || '00' })) };
     if (o.h && s.a) o.a = arr(s.a, 16).map(carA);
     // islanders' cars, driven by the host's page
     if (o.h && s.t) o.t = arr(s.t, 8).map((v, i) => { const q = arr(v, 11).map(x => num(x, -2000, 2000)); while (q.length < 11) q.push(0); return { o: 'T'+i, k: ALLK[clamp(q[0]|0, 0, ALLK.length-1)], p: clamp(q[1]|0, 0, PAINTS.length-1), u: String(clamp(q[2]|0, 0, 99)).padStart(2, '0'), c: carA([...q.slice(3, 10), 100, q[10], -1, 0]) }; });

@@ -121,7 +121,24 @@ const KIT = {
   booth() { const b = new Builder(); b.n = 1; b.next(); b.box(0, 1.2, 0, 2.4, 2.4, 2, T); b.next(); b.box(0, 1.65, 1.02, 1.6, .9, .06, LIT, NIGHT); b.next(); b.box(0, 1.1, 1.15, 1.9, .1, .4, WHT); awning(b, 0, 2.75, 1, 2.6, .8, HX('#e63428'), WHT); b.next(); b.cone(0, 2.4, 0, 1.9, .05, 1.3, HX('#e63428'), 0, 4); b.next(); b.blob(0, 3.8, 0, .16, .16, .16, HX('#ffd23f'), 0, 7, 5); return b; },
   foodtruck() { const b = new Builder(); b.n = 1; b.next(); b.box(0, 1.75, -.4, 4.6, 2.3, 2.1, T, 1); b.next(); b.box(2.75, 1.35, -.4, 1.1, 1.5, 2, T, 1); b.next(); b.box(2.95, 1.7, -.4, .9, .7, 1.9, GLS, 2); b.next(); b.box(-.3, 1.95, .67, 2.7, 1, .06, DRK); b.next(); b.box(-.3, 1.4, .85, 2.9, .08, .5, SIL); awning(b, -.3, 2.75, .68, 3.1, 1.1, HX('#ffd23f'), WHT); for (const x of [-1.5, 2.6]) for (const z of [-1.35, .55]) { const q = new Builder(); wheelInto(q, .38, .24, 'steel', 0); stamp(b, q, x, .38, z, Math.PI/2); } b.next(); b.blob(-1.4, 3.5, -.4, .55, .5, .55, HX('#ff5fa2'), 1, 10, 7); b.next(); b.cone(-1.4, 2.9, -.4, .1, .42, .5, HX('#e0a860'), 0, 9); return b; },
   // someone on foot: T is their top
-  person(v = 0) { const b = new Builder(), sk = HX(['#e8b58a','#9a6a48','#c98d5e','#6e4a36'][v%4]), leg = HX(['#3a4f86','#4a3f58','#8a5a34','#2f6f6a'][v%4]), hair = HX(['#5a3a24','#1d1526','#e0a02a','#2a1a14'][v%4]); for (const s of [-1, 1]) { b.part = 1+s*.25; b.tube([s*.12,.05,0], [s*.13,.82,0], .095, leg, 0, 6); b.part = 1.8; b.box(s*.13, .05, .06, .17, .1, .32, WHT); b.part = 3+s*.25; b.tube([s*.27,1.4,0], [s*.42,.92,.06], .065, T, 0, 5); b.part = 4; b.blob(s*.43, .87, .07, .075, .085, .075, sk, 0, 6, 4); } b.part = 5; b.lathe([[.2,.76],[.23,1.05],[.27,1.38],[.12,1.52],[.02,1.53]], T, 0, 9); b.part = 6; b.blob(0, 1.74, 0, .2, .23, .2, sk, 0, 9, 7); b.part = 7; if (v%4 === 0) { b.blob(0, 1.83, -.03, .22, .19, .22, hair, 0, 9, 5); b.box(0, 1.82, .2, .3, .05, .22, hair); } else if (v%4 === 1) b.blob(0, 1.83, -.05, .23, .2, .22, hair, 0, 9, 6); else if (v%4 === 2) { b.blob(0, 1.82, -.05, .23, .2, .21, hair, 0, 9, 6); b.blob(0, 1.62, -.17, .17, .26, .1, hair, 0, 7, 5); } else b.lathe([[.38,1.84],[.36,1.88],[.21,1.88],[.18,2.05],[.02,2.08]], HX('#e8c878'), 0, 11); b.part = 8; for (const s of [-1, 1]) b.box(s*.075, 1.76, .19, .04, .06, .03, BLK); return b; }
+  // colours marked here are filled in for each person: S skin, H hair, P trousers, T top
+  person(v = 0) {
+    const b = new Builder(), S = [-2,0,0], H = [-3,0,0], P = [-4,0,0], shorts = v === 1 || v === 4, dress = v === 6;
+    for (const s of [-1, 1]) {
+      b.part = 1+s*.25; if (shorts || dress) { b.tube([s*.12,.05,0], [s*.128,.5,0], .08, S, 5, 6); if (shorts) b.tube([s*.128,.44,0], [s*.13,.84,0], .115, P, 0, 6); } else b.tube([s*.12,.05,0], [s*.13,.82,0], .095, P, 0, 6);
+      b.part = 1.8; b.box(s*.13, .05, .06, .17, .1, .32, WHT); b.part = 3+s*.25; b.tube([s*.27,1.4,0], [s*.33,1.2,.02], .08, T, 0, 6); b.part = 4; b.tube([s*.32,1.22,.02], [s*.42,.92,.06], .062, S, 5, 6); b.blob(s*.43, .87, .07, .078, .088, .078, S, 5, 6, 4);
+    }
+    b.part = 5; b.lathe(dress ? [[.36,.5],[.25,1.02],[.27,1.38],[.12,1.52],[.02,1.53]] : [[.2,.76],[.23,1.05],[.27,1.38],[.12,1.52],[.02,1.53]], T, 0, 9); b.part = 6; b.tube([0,1.48,0], [0,1.6,0], .085, S, 5, 6); b.blob(0, 1.74, 0, .215, .24, .21, S, 5, 10, 8); b.part = 7;
+    if (v === 0) { b.blob(0, 1.78, -.05, .225, .18, .2, H, 0, 9, 6); b.part = 7.5; b.blob(0, 1.85, -.02, .235, .17, .225, T, 0, 9, 5); b.box(0, 1.85, .23, .3, .05, .22, T); }
+    else if (v === 1) b.blob(0, 1.84, -.05, .24, .2, .22, H, 0, 9, 6);
+    else if (v === 2) { b.blob(0, 1.83, -.05, .245, .21, .22, H, 0, 9, 6); b.blob(0, 1.56, -.16, .2, .32, .1, H, 0, 8, 6); }
+    else if (v === 3) { b.blob(0, 1.77, -.05, .225, .18, .2, H, 0, 9, 6); b.part = 7.5; b.lathe([[.4,1.86],[.38,1.9],[.22,1.9],[.19,2.07],[.02,2.1]], HX('#e8c878'), 0, 11); }
+    else if (v === 4) { b.blob(0, 1.93, -.07, .33, .27, .29, H, 0, 10, 7); for (const s of [-1, 1]) b.blob(s*.22, 1.78, -.08, .12, .16, .15, H, 0, 7, 5); }
+    else if (v === 5) { b.blob(0, 1.84, -.05, .24, .2, .22, H, 0, 9, 6); for (let i = 0; i < 7; i++) { const a = Math.PI*(1.02+i*.16), x = Math.cos(a)*.2, z = Math.sin(a)*.17-.03; b.tube([x,1.82,z], [x*1.12,1.36+(i%2)*.05,z*1.1-.03], .045, H, 0, 5); } }
+    else if (v === 6) { b.blob(0, 1.83, -.05, .24, .2, .22, H, 0, 9, 6); b.blob(0, 2.07, -.1, .12, .11, .12, H, 0, 8, 5); }
+    else { b.blob(0, 1.83, -.05, .25, .21, .23, H, 0, 9, 6); for (const s of [-1, 1]) b.blob(s*.18, 1.66, -.04, .09, .17, .15, H, 0, 7, 5); }
+    b.part = 6; for (const s of [-1, 1]) b.blob(s*.08, 1.76, .19, .028, .045, .03, BLK, 0, 6, 4); return b;
+  }
 };
 /* ---------- city blocks: real floors, so windows never stretch ---------- */
 function highrise(o) {

@@ -39,6 +39,9 @@ attribute vec3 aCol; attribute vec2 aKP;
 #ifdef PED
 attribute float aWalk;
 #endif
+#if defined(PED) || defined(CROWD)
+attribute vec3 aSkin, aHair, aLegs;
+#endif
 varying vec3 vN, vV, vCol, vW; varying vec2 vKP, vUv2;
 uniform float uTime, uHype;
 #include <common>
@@ -51,7 +54,7 @@ void main(){
     float ph = fract(sin(instanceMatrix[3].x*12.9+instanceMatrix[3].z*78.2)*43758.5);
     float hop = abs(sin(uTime*(4.+ph*3.)+ph*6.28));
     transformed.y += hop*(.04+uHype*.55);
-    if(position.y>.5 && abs(position.x)>.2) transformed.y += uHype*.5;
+    if(position.y>.3 && abs(position.x)>.255) transformed.y += uHype*.5;
   #endif
   #ifdef SWAY
     vec3 ip = instanceMatrix[3].xyz; transformed.x += sin(uTime*1.4+ip.x*.3+ip.z*.2)*.035*max(position.y-1.,0.);
@@ -72,6 +75,9 @@ void main(){
   #endif
   #ifdef USE_INSTANCING_COLOR
     vCol = aCol.r<0. ? instanceColor*(1.+aCol.g) : aCol;
+  #endif
+  #if defined(PED) || defined(CROWD)
+    if(aCol.r<-3.5) vCol = aLegs; else if(aCol.r<-2.5) vCol = aHair; else if(aCol.r<-1.5) vCol = aSkin;
   #endif
   vW = (modelMatrix*w).xyz; vN = transformedNormal; vV = mvPosition.xyz; vKP = aKP; vUv2 = uv;
 }`;
@@ -135,6 +141,10 @@ void main(){
     float d = vW.x*.55+vW.y*1.7+vW.z*.35+dot(n,v)*1.4;
     float st = fract(d*.9), gl = step(.50,st)*step(st,.70)+step(.76,st)*step(st,.81);
     c = mix(alb*mix(.72,1.05,lit), vec3(.72,.92,.98), gl*.75);
+  } else if(k>4.5){
+    // skin keeps its own colour: shade is simply darker, never purple, and light never bleaches it
+    float sg = dot(uShade,vec3(.3333))*1.4; vec3 us = mix(uShade, vec3(sg*1.04,sg*.99,sg*.95), .9);
+    c = alb*mix(us, min(uHi,vec3(1.02)), lit);
   } else if(k>3.5){
     // windows: glass by day, lamplight once the stars are out
     float d = vW.x*.55+vW.y*1.7+vW.z*.35, st = fract(d*.6), gl = step(.5,st)*step(st,.66)+step(.74,st)*step(st,.8);
@@ -145,7 +155,11 @@ void main(){
   #endif
   c = mix(c, uHaze, smoothstep(uHz.x,uHz.y,dist)*uHz.z);
   o0 = vec4(c,1.);
-  o1 = vec4(n.xy*.5+.5, min(fract(uId+vKP.y*.0837), .99), clamp(1.-dist/uFar,0.,1.));
+  o1 = vec4(n.xy*.5+.5, min(fract(uId+vKP.y*.0837), .98), clamp(1.-dist/uFar,0.,1.));
+  #if defined(PED) || defined(CROWD)
+    // a small figure would be all outline, so past a few metres people get one line that fades away
+    if(dist>10.) o1 = vec4(.5,.5,.992, 1.-smoothstep(9.,32.,dist));
+  #endif
   #ifdef NOINK
     o1.z = 1.; // grass, petals and snowflakes are too small for an outline
   #endif
@@ -175,10 +189,11 @@ const post = new THREE.ShaderMaterial({
   uniforms: { a: { value: null }, b: { value: null }, px: { value: new THREE.Vector2() }, lw: { value: 1 }, sp: { value: 0 }, t: { value: 0 }, hurt: { value: 0 } }, depthTest: false,
   vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=vec4(position.xy,0.,1.); }',
   fragmentShader: `varying vec2 u; uniform sampler2D a,b; uniform vec2 px; uniform float lw,sp,t,hurt;
-  float df(vec4 p, vec4 q){ return max(p.z,q.z)>.997 ? 0. : max(smoothstep(.22,.46,distance(p.xy,q.xy))*smoothstep(.45,.9,max(p.w,q.w)), smoothstep(.012,.03,abs(p.z-q.z))); }
+  float soft(vec4 p){ return step(.987,p.z)*step(p.z,.997); } // people seen from afar
+  float df(vec4 p, vec4 q){ float a=soft(p), b=soft(q); if(a+b>.5 && max(p.z,q.z)<.997) return a+b>1.5 ? 0. : a>.5 ? p.w : q.w; return max(p.z,q.z)>.997 ? 0. : max(smoothstep(.22,.46,distance(p.xy,q.xy))*smoothstep(.45,.9,max(p.w,q.w)), smoothstep(.012,.03,abs(p.z-q.z))); }
   void main(){
-    vec3 c=texture2D(a,u).rgb; vec4 m=texture2D(b,u); float e=0., near=m.w;
-    for(int i=0;i<4;i++){ vec2 o=i==0?vec2(1.,0.):i==1?vec2(0.,1.):i==2?vec2(-1.,0.):vec2(0.,-1.); near=max(near,texture2D(b,u+o*px*lw*2.).w); }
+    vec3 c=texture2D(a,u).rgb; vec4 m=texture2D(b,u); float e=0., near=m.w*(1.-soft(m));
+    for(int i=0;i<4;i++){ vec2 o=i==0?vec2(1.,0.):i==1?vec2(0.,1.):i==2?vec2(-1.,0.):vec2(0.,-1.); vec4 n=texture2D(b,u+o*px*lw*2.); near=max(near,n.w*(1.-soft(n))); }
     float w=lw*mix(.55,1.75,near*near);
     for(int i=0;i<8;i++){ float g=float(i)*.7854; vec2 o=vec2(cos(g),sin(g))*px*w; e+=df(m,texture2D(b,u+o)); }
     e=smoothstep(.6,2.2,e)*smoothstep(.0,.35,near);
