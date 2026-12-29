@@ -17,7 +17,7 @@ Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive aroun
 - **30 goals:** ramps to jump, sights to see, cows to herd and more. Pick one and a star on the map leads you there; finishing goals unlocks four new paints
 - **Islanders:** drivers who keep to their lane, brake and honk, a school bus, an ice cream truck, and people on foot who always jump clear (they can never be hit)
 - **Real-world crowds:** the mix of people follows the 2020 US Census, and their skin colors come from measured ranges (see Sources)
-- **Ways to play:** solo, split screen, or online with a room code (up to 8 players)
+- **Ways to play:** solo, split screen, in the shared open world online (up to 12 players in each world), or in a private room with a code (up to 8 players)
 
 ## Controls
 
@@ -35,9 +35,11 @@ There is nothing to build. Put these files on any web server and open `index.htm
 
 ## Online play
 
-One player makes a room and shares the five-character code. The host starts the derbies and races, and everyone in the room joins in. If there are fewer than six players, computer rivals fill the empty places.
+**Open world:** press "Join the open world" and you land with whoever is playing right now. The code is built in, so nobody has to share one. World 1 fills up first, then World 2, up to World 6. Anybody can start a derby or a race by driving into a ring, and drivers next to them come along. Other drivers are on the map: pick one to travel to them. The first player in a world carries it for the others, and when they leave another player takes over after a few seconds. There is no chat, only honking.
 
-On a normal website the game uses the free public [PeerJS](https://peerjs.com) service to introduce players, then connects them directly to each other. That means players in a room can see each other's IP address, and some school or work networks block it.
+**Private room:** one player makes a room and shares the five-character code. The host starts the derbies and races, and everyone in the room joins in. If there are fewer than six players, computer rivals fill the empty places.
+
+On a normal website the game uses the free public [PeerJS](https://peerjs.com) service to introduce players, then connects them directly to each other. That means players in the same room or world can see each other's IP address, and some school or work networks block it.
 
 ## Player names
 

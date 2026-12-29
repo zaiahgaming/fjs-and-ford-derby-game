@@ -23,8 +23,8 @@ function addDriver(i, near0) {
 }
 function moveDriver(c) { const s = newSpot(c, 95); if (!s) return; if (c.dents || c.zone.front+c.zone.rear+c.zone.left+c.zone.right > 0) { // back from the garage, good as new
     const n = new Car(c.kind, c.paint, c.num, s.x, s.z, s.yaw); Object.assign(n, { pi: c.pi, npc: true, owner: c.owner, ai: c.ai }); cars[cars.indexOf(c)] = n; c.free(); c = n; } Object.assign(c, { x: s.x, z: s.z, yaw: s.yaw, y: ground(s.x, s.z), vy: 0, w: 0, wet: 0, vx: Math.sin(s.yaw)*8, vz: Math.cos(s.yaw)*8 }); c.gy = c.y; Object.assign(c.ai, { path: s.path, i: s.i, loop: s.path.closed, way: s.path.way, stuck: 0, wait: 0, stun: 0, over: 0 }); }
-function traffic(dt) { // called once a frame; only the host does this online
-  if (race || state !== 'play' || Net.on && !Net.host) return; const T1 = cars.filter(c => c.npc), n = Net.on ? 7 : coarse ? 10 : NPC.cars;
+function traffic(dt) { // called once a frame; online the host does this for a room, and in the open world everyone gets their own
+  if (race || state !== 'play' || Net.on && !Net.host && !Net.world) return; const T1 = cars.filter(c => c.npc), n = Net.on ? 7 : coarse ? 10 : NPC.cars;
   if (T1.length < n) { for (let i = 0; i < n; i++) if (!T1.some(c => c.owner === 'T'+i)) { addDriver(i, now < 1 ? 30 : 95); if (now > 1) break; } }
   for (const c of T1) if (seenBy(c.x, c.z) > NPC.far) moveDriver(c);
 }
