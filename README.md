@@ -43,6 +43,10 @@ node server.js
 
 It prints the address to open, for example `http://192.168.0.10:8484/`. Any device on the same network can then play together. Players talk to the server and not to each other, so they don't see each other's IP address.
 
+## The public page's go-between
+
+`worker.js` does the same job as `server.js` on [Cloudflare Workers](https://workers.cloudflare.com), so players on the public page don't have to connect to each other. `wrangler.jsonc` holds its settings, and Cloudflare deploys it from this repository. It only accepts players from the address in `ORIGIN`. The game uses it once its address is filled in as `CLOUD` in `net.js`. If it can't be reached, for example because the free daily limit is used up, players connect directly instead.
+
 ## Online play
 
 **Everything is online by default.** "Explore the islands" and "Quick derby" both put you in a shared world with whoever is playing right now. The code is built in, so nobody has to share one. World 1 fills up first, then World 2, up to World 6. If the game can't get online it lets you play anyway and keeps trying. To play alone, choose Offline under Players. Split screen is always offline.
