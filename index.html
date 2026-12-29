@@ -96,10 +96,10 @@ body:not([data-h=world]) #mbtn,body:not([data-h=world]) #gbtn,.racing #gbtn,.rac
         <p class="keys">Last car running wins. Front damage costs you power, so hit with your rear when you can.</p>
       </div>
       <div data-pane="who" hidden>
-        <div class="three" role="group" aria-label="Players"><button type="button" data-who="solo">Just me</button><button type="button" data-who="split">Split screen</button><button type="button" data-who="online">Online</button></div>
+        <div class="three" role="group" aria-label="Players"><button type="button" data-who="solo">Offline</button><button type="button" data-who="split">Split screen</button><button type="button" data-who="online">Online</button></div>
         <p id="splitkeys" class="keys">Player 1: WASD, left Shift to boost, Space to slide. Player 2: arrows, right Shift to boost, Enter to slide. A gamepad drives player 2; with two, you get one each.</p>
         <div id="netbox" hidden>
-          <div id="n-in"><div class="row"><label for="n-name">Your name</label><input id="n-name" maxlength="14" autocomplete="off" placeholder="Player" aria-describedby="n-bad"></div><p id="n-bad" role="status"></p><button type="button" id="n-world">Join the open world</button><p class="keys">Drive with whoever is on right now, up to 12 in each world. Pick a made-up name. You may meet people you don't know, so kids should ask a grown-up first.<span id="n-ip"> Players' devices connect directly, so they can see each other's IP address.</span></p><p class="keys"><b>Only friends?</b> Use a private room.</p><button type="button" id="n-make">Make a room</button><div class="row"><input id="n-code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code" placeholder="CODE"><button type="button" id="n-join">Join room</button></div></div>
+          <div id="n-in"><div class="row"><label for="n-name">Your name</label><input id="n-name" maxlength="14" autocomplete="off" placeholder="Player" aria-describedby="n-bad"></div><p id="n-bad" role="status"></p><p class="keys">Every drive, race and derby is online with whoever is on right now, up to 12 in each world. Pick a made-up name. You may meet people you don't know, so kids should ask a grown-up first.<span id="n-ip"> Players' devices connect directly, so they can see each other's IP address.</span></p><p class="keys"><b>Only friends?</b> Use a private room.</p><button type="button" id="n-make">Make a room</button><div class="row"><input id="n-code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code" placeholder="CODE"><button type="button" id="n-join">Join room</button></div></div>
           <div id="n-on"><div class="row"><span id="n-show"></span><button type="button" id="n-copy">Copy code</button><button type="button" id="n-leave">Leave</button></div><ul id="n-list"></ul><p id="n-help" class="keys"></p></div>
           <p id="n-msg" role="status"></p>
         </div>
@@ -109,6 +109,7 @@ body:not([data-h=world]) #mbtn,body:not([data-h=world]) #gbtn,.racing #gbtn,.rac
       </div>
     </div>
     <div class="two"><button type="button" id="explore">Explore the islands</button><button type="button" id="quick">Quick derby</button></div>
+    <p id="netline" class="keys"></p>
   </form>
 </main>
 

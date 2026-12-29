@@ -17,6 +17,8 @@ const Net = (() => {
     if (!s || typeof s !== 'object') return null; const o = { q: num(s.q, 0, 1e15), n: (q => q && nameOk(q) ? q : 'Player')(str(s.n, 14).trim()), k: KINDS.includes(s.k) ? s.k : 'fj', p: num(s.p, 0, PAINTS.length-1)|0, u: str(s.u, 2).replace(/\D/g, '') || '00', w: ['w','d'].includes(s.w) ? s.w : 'm', h: host ? num(s.h, 0, 1e14) || 1 : 0, b: num(s.b, 0, 1e9)|0, i: num(s.i, 0, 1e9)|0, c: carA(s.c) };
     const lead = o.h || N.world; // in the open world anybody can start a derby or a race
     if (lead && s.m && typeof s.m === 'object') o.m = { id: num(s.m.id, 1, 1e9)|0, arena: ARENAS.some(a => a.id === s.m.arena) ? s.m.arena : 'bowl', rc: RACES[s.m.rc] ? s.m.rc : -1, mode: s.m.mode === 'team' ? 'team' : 'all', ph: num(s.m.ph, 0, 2, 1)|0, r: arr(s.m.r, 16).map(r => ({ o: r && r.o ? str(r.o, 64) : '', k: r && KINDS.includes(r.k) ? r.k : 'fj', p: num(r && r.p, 0, PAINTS.length-1)|0, u: str(r && r.u, 2).replace(/\D/g, '') || '00' })) };
+    // the open world's sign-up: g is an event about to start that anybody may join, j is the one this player wants to be in
+    if (N.world) { o.j = num(s.j, 0, 1e9)|0; if (s.g && typeof s.g === 'object') o.g = { id: num(s.g.id, 1, 1e9)|0, arena: ARENAS.some(a => a.id === s.g.arena) ? s.g.arena : 'bowl', rc: RACES[s.g.rc] ? s.g.rc : -1, t: num(s.g.t, 0, 20)|0 }; }
     if (lead && s.a) o.a = arr(s.a, 16).map(carA);
     // islanders' cars, driven by the host's page
     if (o.h && s.t) o.t = arr(s.t, 8).map((v, i) => { const q = arr(v, 11).map(x => num(x, -2000, 2000)); while (q.length < 11) q.push(0); return { o: 'T'+i, k: ALLK[clamp(q[0]|0, 0, ALLK.length-1)], p: clamp(q[1]|0, 0, PAINTS.length-1), u: String(clamp(q[2]|0, 0, 99)).padStart(2, '0'), c: carA([...q.slice(3, 10), 100, q[10], -1, 0]) }; });
@@ -65,13 +67,27 @@ const Net = (() => {
       return { send(s) { if (c.open) try { c.send({ id: N.me, s }); } catch (e) {} if (performance.now()-last > (N.world ? 6000 : 12000)) drop('Lost touch with the host.'); }, close() { gone = true; peer.destroy(); } };
     } catch (e) { gone = true; peer.destroy(); throw e; }
   }
-  const mk = (code, host) => inClaude() ? roomCarrier(code) : peerCarrier(code, host), AZ = 'BCDFGHJKMNPQRTVWXYZ2346789';
+  // our own server (server.js) carries everything when the page came from it. In a world it also says who the host is
+  const onServer = !!window.DERBY_SERVER, relayed = () => inClaude() || onServer;
+  async function serverCarrier(code, host) {
+    if (!N.me) N.me = Array.from({ length: 12 }, () => 'abcdefghijklmnopqrstuvwxyz'[Math.random()*26|0]).join('');
+    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/play?room=${code}&id=${N.me}${host ? '&host=1' : ''}`); let gone = false, last = 0; const shut = () => { gone = true; ws.close(); };
+    try {
+      await wait(new Promise((ok, no) => {
+        ws.onmessage = e => { if (gone) return; let d; try { d = JSON.parse(e.data); } catch (x) { return; } if (d.no) return no(new Error(d.no)); if (!d.all || typeof d.all !== 'object') return; last = performance.now();
+          const h = str(d.host, 12); if (N.world && N.host !== (h === N.me)) { N.host = h === N.me; N.state.h = N.host ? Date.now() : undefined; } const m = new Map(Object.entries(d.all).slice(0, max()+1)); m.delete(N.me); hear(m, h); ok(); };
+        ws.onclose = ws.onerror = () => { no(new Error('Could not reach the game server. Try again in a moment.')); if (!gone && last) { gone = true; drop('The room has closed.'); } };
+      }), 10000, 'Could not reach the game server. Try again in a moment.');
+    } catch (e) { shut(); throw e; }
+    return { send(s) { if (ws.readyState === 1 && ws.bufferedAmount < 65536) ws.send(JSON.stringify(s)); if (!gone && performance.now()-last > 8000) { shut(); drop('Lost touch with the game server.'); } }, close: shut };
+  }
+  const mk = (code, host) => inClaude() ? roomCarrier(code) : onServer ? serverCarrier(code, host) : peerCarrier(code, host), AZ = 'BCDFGHJKMNPQRTVWXYZ2346789';
   const beat = () => { if (!carrier) return; const s = { q: ++seq + Date.now()*1 }; for (const k in N.state) if (N.state[k] !== undefined) s[k] = N.state[k]; carrier.send(s); }, start = ms => { clearInterval(timer); timer = setInterval(beat, ms); beat(); }, NONE = 'No room with that code. Check it with whoever made it.';
   // find a world with space, starting at number i. Try to open it first: a world that is running says "taken" at once,
   // while asking an empty one to answer takes many seconds and can time out on a slow connection
   async function findWorld(i, run) {
     let err = null; N.blocked = 0; for (let k = 0; k < WORLDS; k++, i++) { N.world = (i-1) % WORLDS + 1; const code = 'world' + N.world;
-      for (let t = 0; t < 3; t++) for (const host of inClaude() ? [false] : [true, false]) { N.host = host; N.state.h = host ? Date.now() : undefined; try { const c = await mk(code, host); if (run !== turn) { c.close(); return false; } carrier = c; N.code = 'World ' + N.world; N.linked = true; since = performance.now(); return true; } catch (e) { if (run !== turn) return false; err = e; N.host = false; if (e.message === 'none' || e.message === 'taken') continue; if (/online service/.test(e.message)) throw e; if (e.message !== 'full') N.blocked = N.blocked || N.world; t = 3; break; } } }
+      for (let t = 0; t < 3; t++) for (const host of relayed() ? [false] : [true, false]) { N.host = host; N.state.h = host ? Date.now() : undefined; try { const c = await mk(code, host); if (run !== turn) { c.close(); return false; } carrier = c; N.code = 'World ' + N.world; N.linked = true; since = performance.now(); return true; } catch (e) { if (run !== turn) return false; err = e; N.host = false; if (e.message === 'none' || e.message === 'taken') continue; if (/online service|game server/.test(e.message)) throw e; if (e.message !== 'full') N.blocked = N.blocked || N.world; t = 3; break; } } }
     throw err && !['full', 'none', 'taken'].includes(err.message) ? err : new Error('Every world is full right now. Try again in a minute.');
   }
   let turn = 0;
@@ -94,6 +110,6 @@ const Net = (() => {
     N.on = N.linked = true; if (N.change) N.change();
   };
   N.leave = () => { turn++; clearInterval(timer); clearTimeout(away); if (carrier) carrier.close(); carrier = null; quiet = 0; N.on = N.host = N.linked = false; N.world = 0; N.code = N.hostId = N.me = ''; N.peers.clear(); for (const k in N.state) delete N.state[k]; };
-  N.set = o => Object.assign(N.state, o); N.inClaude = inClaude;
+  N.set = o => Object.assign(N.state, o); N.inClaude = inClaude; N.relayed = relayed;
   return N;
 })();

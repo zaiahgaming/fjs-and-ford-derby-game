@@ -33,9 +33,23 @@ E enters a derby or race, M opens the map, G shows your goals, T calls the tow t
 
 There is nothing to build. Put these files on any web server and open `index.html`. It loads three.js and its fonts from the internet.
 
+## Your own server
+
+`server.js` serves the game and carries online play for everyone who opens it from there. It needs only Node 18 or newer:
+
+```
+node server.js
+```
+
+It prints the address to open, for example `http://192.168.0.10:8484/`. Any device on the same network can then play together. Players talk to the server and not to each other, so they don't see each other's IP address.
+
 ## Online play
 
-**Open world:** press "Join the open world" and you land with whoever is playing right now. The code is built in, so nobody has to share one. World 1 fills up first, then World 2, up to World 6. Anybody can start a derby or a race by driving into a ring, and drivers next to them come along. Other drivers are on the map: pick one to travel to them. The first player in a world carries it for the others, and when they leave another player takes over after a few seconds. There is no chat, only honking.
+**Everything is online by default.** "Explore the islands" and "Quick derby" both put you in a shared world with whoever is playing right now. The code is built in, so nobody has to share one. World 1 fills up first, then World 2, up to World 6. If the game can't get online it lets you play anyway and keeps trying. To play alone, choose Offline under Players. Split screen is always offline.
+
+**Derbies and races:** anybody can start one. It stays open for ten seconds, and everyone driving on the islands gets a button to join from wherever they are. Whoever started it can press again to begin right away. If nobody else is free, it starts at once with computer rivals. You can't join one that is already running.
+
+Other drivers are on the map: pick one to travel to them. The first player in a world carries it for the others, and when they leave another player takes over after a few seconds. There is no chat, only honking.
 
 **Private room:** one player makes a room and shares the five-character code. The host starts the derbies and races, and everyone in the room joins in. If there are fewer than six players, computer rivals fill the empty places.
 
