@@ -6,7 +6,7 @@
 // World 1, then World 2 and so on when one is full. The first player in a world carries it for the others,
 // and when they leave somebody else picks it up, so a world lasts as long as anyone is in it.
 const Net = (() => {
-  const N = { on: false, host: false, code: '', me: '', hostId: '', world: 0, linked: false, state: {}, peers: new Map(), change: null, lost: null, note: null };
+  const N = { on: false, host: false, code: '', me: '', hostId: '', world: 0, blocked: 0, linked: false, state: {}, peers: new Map(), change: null, lost: null, note: null };
   let carrier = null, timer = 0, seq = 0; const PRE = 'crumple-derby-', WORLDS = 6, max = () => N.world ? 12 : 8;
   const inClaude = () => !!(window.claude && window.claude.use), roomP = inClaude() ? window.claude.use('room').catch(() => null) : null;
   const wait = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
@@ -67,10 +67,11 @@ const Net = (() => {
   }
   const mk = (code, host) => inClaude() ? roomCarrier(code) : peerCarrier(code, host), AZ = 'BCDFGHJKMNPQRTVWXYZ2346789';
   const beat = () => { if (!carrier) return; const s = { q: ++seq + Date.now()*1 }; for (const k in N.state) if (N.state[k] !== undefined) s[k] = N.state[k]; carrier.send(s); }, start = ms => { clearInterval(timer); timer = setInterval(beat, ms); beat(); }, NONE = 'No room with that code. Check it with whoever made it.';
-  // find a world with space, starting at number i, and carry it myself if it is empty
+  // find a world with space, starting at number i. Try to open it first: a world that is running says "taken" at once,
+  // while asking an empty one to answer takes many seconds and can time out on a slow connection
   async function findWorld(i, run) {
-    let err = null; for (let k = 0; k < WORLDS; k++, i++) { N.world = (i-1) % WORLDS + 1; const code = 'world' + N.world;
-      for (let t = 0; t < 3; t++) for (const host of inClaude() ? [false] : [false, true]) { N.host = host; N.state.h = host ? Date.now() : undefined; try { const c = await mk(code, host); if (run !== turn) { c.close(); return false; } carrier = c; N.code = 'World ' + N.world; N.linked = true; since = performance.now(); return true; } catch (e) { if (run !== turn) return false; err = e; N.host = false; if (e.message === 'none' || e.message === 'taken') continue; if (e.message !== 'full' && (k || /online service/.test(e.message))) throw e; t = 3; break; } } }
+    let err = null; N.blocked = 0; for (let k = 0; k < WORLDS; k++, i++) { N.world = (i-1) % WORLDS + 1; const code = 'world' + N.world;
+      for (let t = 0; t < 3; t++) for (const host of inClaude() ? [false] : [true, false]) { N.host = host; N.state.h = host ? Date.now() : undefined; try { const c = await mk(code, host); if (run !== turn) { c.close(); return false; } carrier = c; N.code = 'World ' + N.world; N.linked = true; since = performance.now(); return true; } catch (e) { if (run !== turn) return false; err = e; N.host = false; if (e.message === 'none' || e.message === 'taken') continue; if (/online service/.test(e.message)) throw e; if (e.message !== 'full') N.blocked = N.blocked || N.world; t = 3; break; } } }
     throw err && !['full', 'none', 'taken'].includes(err.message) ? err : new Error('Every world is full right now. Try again in a minute.');
   }
   let turn = 0;

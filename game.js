@@ -463,7 +463,7 @@ const met = new Map(); let metT = 0;
 function meet(dt) {
   if (!Net.world || state !== 'play' || (metT -= dt) > 0) return; metT = 1; const first = met.n !== Net.me; if (first) { met.clear(); met.n = Net.me; }
   for (const [id, p] of Net.peers) if (!met.has(id)) { met.set(id, p.s.n); if (!first) say(`${p.s.n} is here`); } for (const [id, n] of met) if (!Net.peers.has(id)) { met.delete(id); say(`${n} left`); }
-  if (first) say(met.size ? `${Net.code}: ${met.size} other ${met.size > 1 ? 'drivers' : 'driver'} here. Find them on the map` : `${Net.code}: you are the first one here`, true);
+  if (first) say(met.size ? `${Net.code}: ${met.size} other ${met.size > 1 ? 'drivers' : 'driver'} here. Find them on the map` : `${Net.code}: you are the first one here`, true); if (first && Net.blocked && Net.blocked !== Net.world) say(`Your network could not reach World ${Net.blocked}, so you are in a different one`);
 }
 // the same for a race
 function raceNet(dt, H) {
