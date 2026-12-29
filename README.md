@@ -1,6 +1,6 @@
 # fjs-and-ford-derby-game
 
-Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive around an open island, find a derby, and be the last car running.
+Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive around four open islands, find a derby, and be the last car running.
 
 **[Play it here](https://zaiahgaming.github.io/fjs-and-ford-derby-game/)**
 
@@ -8,8 +8,13 @@ Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive aroun
 
 - **14 cars:** Toyota FJ, 100 Series, Sienna, Highlander, Tacoma, Supra and Prius; Ford Focus, F-150, Crown Victoria, Mustang, Bronco, Explorer and Transit
 - **5 arenas:** a dirt bowl, a frozen lake, a scrapyard, a pier you can be knocked off, and a night track
-- **An island to explore:** a city, a small town, a farm, a harbour, a snowy mountain, a desert canyon and a beach, with 4 races, ramps, day and night, and 50 golden lug nuts to find (25 unlocks gold paint)
-- **20 goals:** ramps to jump, sights to see, cows to herd and more. Pick one and a star on the map leads you there; finishing goals unlocks three new paints
+- **Four islands to explore, joined by five long sea bridges:**
+  - *Dent Island:* a city, a small town, a farm, a harbour, a snowy mountain, a desert canyon and a beach
+  - *Timber Island:* a redwood forest with a lake, a sawmill and a tree big enough to drive through
+  - *Cinder Island:* a smoking volcano with a road up to the crater, hot springs and a village
+  - *Rocket Island:* a runway, a giant ramp, and a rocket that takes off and lands every 100 seconds
+- **Out in the world:** 8 races (one crosses every island), 19 ramps, day and night, whales, jets, and 100 golden lug nuts to find (25 unlocks gold paint)
+- **30 goals:** ramps to jump, sights to see, cows to herd and more. Pick one and a star on the map leads you there; finishing goals unlocks four new paints
 - **Islanders:** drivers who keep to their lane, brake and honk, a school bus, an ice cream truck, and people on foot who always jump clear (they can never be hit)
 - **Real-world crowds:** the mix of people follows the 2020 US Census, and their skin colors come from measured ranges (see Sources)
 - **Ways to play:** solo, split screen, or online with a room code (up to 8 players)
@@ -54,7 +59,8 @@ Skin color varies a lot within every group, so the game picks from the whole ran
 - `gfx.js` draws the comic-book look
 - `places.js` builds the arenas
 - `kit.js` has the island's models: trees, buildings, boats, people
-- `island.js` shapes the land and puts everything on it
+- `island.js` shapes the land and puts everything on Dent Island
+- `isles.js` has the three outer islands, their bridges, and what moves out there
 - `folk.js` runs the traffic and the people
 - `goals.js` keeps track of the goals
 - `words.js` is the name filter

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Crumple derby</title>
-<meta name="claude:search" content="A cel-shaded 3D driving and demolition derby game with Toyotas and Fords. Explore an open-world island with a city, town, farm, mountain and desert, traffic, races, jumps, collectibles and 20 goals, or ram rivals in five derby arenas until one car is left. Race or wreck solo, in split screen or online with a room code. Comic book look with ink outlines, halftone shadows and crash words. Keyboard, touch and gamepad. Also: car crash game, smash-up derby, open world racing.">
+<meta name="claude:search" content="A cel-shaded 3D driving and demolition derby game with Toyotas and Fords. Explore an open world of four islands joined by giant bridges: a city, town, farm, snowy mountain and desert, a redwood forest, a volcano and a rocket base, with traffic, 8 races, 19 ramps, 100 collectibles and 30 goals, or ram rivals in five derby arenas until one car is left. Race or wreck solo, in split screen or online with a room code. Comic book look with ink outlines, halftone shadows and crash words. Keyboard, touch and gamepad. Also: car crash game, smash-up derby, open world racing.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Knewave&display=swap">
 <style>
@@ -53,7 +53,7 @@ i{font-style:normal}i:has(>u){display:block;height:11px;border:2.5px solid var(-
 #r-n{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:14px;line-height:1.15}#r-n b{display:block;font:400 30px/1.1 Knewave,Impact,sans-serif}#r-n.list{grid-template-columns:1fr;gap:3px;text-align:start;font-size:17px}#r-n.list li{display:grid;grid-template-columns:2ch 34px 1fr auto;gap:10px;align-items:center;padding:3px 10px;border-radius:8px}#r-n.list .me{background:var(--sun)}#r-n.list b{font-size:20px}#r-n.list s{text-decoration:none;border:2.5px solid var(--ink);border-radius:6px;text-align:center;font:400 15px/1.35 Knewave,Impact,sans-serif;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}#r-b:empty,#r-n:empty{display:none}
 #stick,#pads{display:none}#act{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:1px;padding:8px 22px 10px;background:var(--sun);box-shadow:5px 5px 0 var(--ink);width:max-content;max-width:min(92vw,440px);font-size:16px;line-height:1.2}#act b{font:400 25px/1.1 Knewave,Impact,sans-serif}@media(orientation:portrait){.touch #act{bottom:auto;top:max(196px,calc(env(safe-area-inset-top) + 186px));width:min(86vw,440px)}}
 #wipe{position:fixed;inset:0;background:radial-gradient(circle,var(--sun) 28%,transparent 30%) 0 0/26px 26px,var(--red);clip-path:circle(0% at 50% 50%);pointer-events:none;z-index:9}#wipe.in{clip-path:circle(75% at 50% 50%);transition:clip-path .34s ease-in}#wipe.out{clip-path:circle(0% at 50% 50%);transition:clip-path .4s ease-out}@media(prefers-reduced-motion:reduce){#wipe.in,#wipe.out{transition:none}}
-#atlas{position:fixed;inset:0;display:grid;place-items:center;background:rgba(29,21,38,.55);z-index:5}#sheet{position:relative;width:min(92vw,calc(100vh - 124px),760px);aspect-ratio:1}#chart{width:100%;height:100%;display:block;border:4px solid var(--ink);border-radius:18px}#pins button{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border-color:var(--ink);font-size:14px;line-height:1.05;min-height:38px;padding:3px 9px;box-shadow:0 0 0 3px var(--c);max-width:118px}#mapx{position:absolute;right:0;bottom:calc(100% + 8px)}@media(max-width:600px){#pins button{font-size:13px;max-width:92px;padding:2px 6px}}#sheet p{position:absolute;left:0;top:calc(100% + 8px);background:var(--paper);border:3px solid var(--ink);border-radius:9px;padding:2px 10px;font-size:15px;max-width:100%}
+#atlas{position:fixed;inset:0;display:grid;place-items:center;background:rgba(29,21,38,.55);z-index:5}#sheet{position:relative;width:min(92vw,calc(100vh - 124px),760px);aspect-ratio:1}#chart{width:100%;height:100%;display:block;border:4px solid var(--ink);border-radius:18px}#pins button{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border-color:var(--ink);font-size:14px;line-height:1.05;min-height:38px;padding:3px 9px;box-shadow:0 0 0 3px var(--c);max-width:118px}#mapx,#mapw{position:absolute;right:0;bottom:calc(100% + 8px)}#mapw{right:auto;left:0}@media(max-width:600px){#pins button{font-size:13px;max-width:92px;padding:2px 6px}}#sheet p{position:absolute;left:0;top:calc(100% + 8px);background:var(--paper);border:3px solid var(--ink);border-radius:9px;padding:2px 10px;font-size:15px;max-width:100%}
 body:not([data-h=world]) #mbtn,body:not([data-h=world]) #gbtn,.racing #gbtn,.racing #mbtn{display:none}.touch #stick{display:block;position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(26px,env(safe-area-inset-bottom));width:136px;height:136px;border-radius:50%;border:4px solid var(--ink);background:rgba(253,246,230,.5);touch-action:none}
 #stick b{position:absolute;inset:33px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}
 .touch #pads{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));display:grid;grid-template-columns:76px 76px;gap:10px}#pads button{height:66px;padding:0;touch-action:none;font-size:16px}#pads [data-k=boost]{grid-column:1/-1;background:#ff8424;font-size:21px}
@@ -101,7 +101,7 @@ body:not([data-h=world]) #mbtn,body:not([data-h=world]) #gbtn,.racing #gbtn,.rac
         <p class="keys t">Push the stick where you want to go and pull it down to reverse.</p>
       </div>
     </div>
-    <div class="two"><button type="button" id="explore">Explore the island</button><button type="button" id="quick">Quick derby</button></div>
+    <div class="two"><button type="button" id="explore">Explore the islands</button><button type="button" id="quick">Quick derby</button></div>
   </form>
 </main>
 
@@ -117,7 +117,7 @@ body:not([data-h=world]) #mbtn,body:not([data-h=world]) #gbtn,.racing #gbtn,.rac
 </section>
 <div id="count" aria-live="assertive"></div>
 
-<div id="atlas" hidden><div id="sheet"><canvas id="chart" width="1000" height="1000"></canvas><div id="pins"></div><button type="button" id="mapx">Close</button><p>Pick a place to travel there. Yellow dots are golden nuts, and the star is your goal.</p></div></div>
+<div id="atlas" hidden><div id="sheet"><canvas id="chart" width="1000" height="1000"></canvas><div id="pins"></div><button type="button" id="mapw">All islands</button><button type="button" id="mapx">Close</button><p id="atlas-p">Pick a place to travel there. Yellow dots are golden nuts, and the star is your goal.</p></div></div>
 <div id="goals" class="panel" role="dialog" aria-label="Goals" hidden><div class="row"><h2>Goals</h2><button type="button" id="goalx">Close</button></div><p id="g-n"></p><ul id="g-list"></ul><p class="keys">Pick a goal and a star on the map leads you to it.</p></div>
 <div id="pause" class="panel sheet" hidden><h2>Paused</h2><button type="button" id="resume">Keep going</button><button type="button" id="p-tow">Call the tow truck</button><div class="two"><button type="button" class="mute">Sound on</button><button type="button" class="music">Music on</button></div><button type="button" id="p-out">Back to garage</button></div>
 <div id="result" class="panel sheet" hidden><h2 id="r-t"></h2><p id="r-s"></p><ul id="r-n"></ul><p id="r-b"></p><p id="waithost" hidden>The host can start another one.</p><button type="button" id="again">Go again</button><button type="button" id="back">Back to garage</button></div>
@@ -129,6 +129,7 @@ body:not([data-h=world]) #mbtn,body:not([data-h=world]) #gbtn,.racing #gbtn,.rac
 <script src="places.js"></script>
 <script src="kit.js"></script>
 <script src="island.js"></script>
+<script src="isles.js"></script>
 <script src="words.js"></script>
 <script src="net.js"></script>
 <script src="folk.js"></script>

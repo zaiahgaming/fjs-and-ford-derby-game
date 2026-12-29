@@ -1,4 +1,5 @@
 // Shared helpers and the cel renderer: flat light bands, halftone shadows, inked outlines.
+const WN = 470, CELL = 5, HALF = 1175; // the world's height map: cells a side, metres a cell, half the width
 const $ = id => document.getElementById(id);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t;
 const wrap = a => { a = (a + Math.PI) % TAU; return (a < 0 ? a + TAU : a) - Math.PI; };
@@ -101,7 +102,7 @@ float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h
 float band(float e, float x){ float f=fwidth(x)*.75+.0015; return smoothstep(e-f,e+f,x); }
 void main(){
   #if defined(TERRAIN) || defined(WATER)
-    vec4 tx = texture2D(uMap, (vW.xz/5.+100.5)/201.);
+    vec4 tx = texture2D(uMap, (vW.xz/5.+${WN/2}.5)/${WN+1}.);
   #else
     vec4 tx = texture2D(uMap, vUv2); if(tx.a<.5) discard;
   #endif
@@ -117,10 +118,14 @@ void main(){
     float sn = band(.5, tx.g+nn*.45); alb = mix(alb, mix(vec3(.96,.98,1.), vec3(.84,.92,.98), band(.56,n1)), sn);
     // the city stands on paving slabs
     float ct = band(.5, smoothstep(142.,122.,length(vW.xz-vec2(-205.,195.)))+nn*.12)*step(1.6,vW.y); vec2 sl = abs(fract(vW.xz/4.)-.5); alb = mix(alb, mix(vec3(.74,.71,.80), vec3(.64,.61,.72), max(step(.485,max(sl.x,sl.y))*step(dist,60.), band(.6,n2)*.6)), ct);
-    float rk = band(.27, (1.-wn.y)+nn*.10); vec3 rc = mix(vec3(.62,.52,.55), vec3(.86,.50,.33), sd); rc = mix(rc, rc*.86, step(.5, fract(vW.y*.22+n1*.5))); alb = mix(alb, rc, rk);
+    // Timber Island: mossy floor under the redwoods. Cinder Island: ash, basalt and glowing cracks
+    float tb = band(.5, smoothstep(262.,215.,length(vW.xz-vec2(-790.,20.)))+nn*.3)*(1.-sd); alb = mix(alb, mix(vec3(.28,.52,.27), vec3(.42,.40,.22), band(.56,n1)), tb);
+    float vd = length(vW.xz-vec2(790.,60.)), ash = band(.5, smoothstep(215.,150.,vd)+nn*.35); alb = mix(alb, mix(vec3(.36,.30,.38), vec3(.27,.22,.31), band(.52,n1)), ash);
+    float rk = band(.27, (1.-wn.y)+nn*.10); vec3 rc = mix(vec3(.62,.52,.55), vec3(.86,.50,.33), sd); rc = mix(rc, vec3(.31,.25,.35), ash); rc = mix(rc, rc*.86, step(.5, fract(vW.y*.22+n1*.5))); alb = mix(alb, rc, rk);
+    float cr = abs(vn(vW.xz*.045+3.)-.5), hot = step(cr, .022*smoothstep(170.,70.,vd))*step(54.,vd)+step(vd,42.)*step(cr,.05); vec3 lava = mix(vec3(1.,.36,.08), vec3(1.,.74,.18), step(.5, fract(n1*3.+uTime*.12)));
   #endif
   #ifdef WATER
-    float dep = (0.375 - tx.a)*32.; if(abs(vW.x)>495.||abs(vW.z)>495.) dep = 9.;
+    float dep = (0.375 - tx.a)*32.; if(abs(vW.x)>${HALF-5}.||abs(vW.z)>${HALF-5}.) dep = 9.;
     vec2 wp = vW.xz*.16; float a1 = vn(wp+uTime*.22), a2 = vn(wp*1.7-uTime*.18+7.);
     float rp = abs(a1-a2); alb = mix(vec3(.10,.55,.74), vec3(.16,.66,.80), smoothstep(6.,2.,dep)); alb = mix(alb, vec3(.35,.82,.84), band(1.9+a1*.5, 3.6-dep)*step(dep,3.6));
     alb = mix(alb, alb*1.22+.04, step(rp,.035)*step(dist,190.));
@@ -156,6 +161,9 @@ void main(){
     float d = vW.x*.55+vW.y*1.7+vW.z*.35, st = fract(d*.6), gl = step(.5,st)*step(st,.66)+step(.74,st)*step(st,.8);
     c = uStar>.3 ? alb : mix(vec3(.34,.62,.80)*mix(.72,1.05,lit), vec3(.76,.94,.98), gl*.7);
   } else if(k>2.5) c = alb;
+  #ifdef TERRAIN
+  c = mix(c, lava, hot);
+  #endif
   #ifdef WATER
   c = lit>.5 ? hi : mix(shade,hi,.35);
   #endif
