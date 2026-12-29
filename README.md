@@ -27,7 +27,7 @@ Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive aroun
 | Boost | Shift (left Shift in split screen) | Right Shift | A |
 | Slide | Space | Enter | B |
 
-E enters a derby or race, M opens the map, G shows your goals, T calls the tow truck, C changes camera, R looks back, H honks, N mutes, P pauses. Phones get an on-screen stick and buttons.
+E enters a derby or race, M opens the map, G shows your goals, T calls the tow truck, C changes camera, R looks back, H honks, N mutes, P pauses. Phones get touch controls: a thumb stick that appears wherever you touch the left side, or arrows and pedals. Pick one in the garage or on the pause screen.
 
 ## Run it
 
