@@ -17,6 +17,7 @@ const GOALS = [
   { id: 'fast', name: 'Flat out', text: 'Reach 90 mph', tag: 'Top mph', n: 90 },
   { id: 'miles', name: 'Road trip', text: 'Drive 15 miles', tag: 'Miles', n: 15 },
   { id: 'hello', name: 'Good neighbor', text: 'Honk hello to 30 people', tag: 'Hellos', n: 30, at: (x, z) => nearest(peds.map(p => [p.x, p.z]), x, z) },
+  { id: 'snow', name: 'Snow bowling', text: 'Bowl over 10 snowmen on the frozen mountain', tag: 'Snowmen', n: 10, at: (x, z) => nearest(world.smash.filter(o => o.k === 'snowman' && !o.gone).map(o => [o.x, o.z]), x, z) },
   { id: 'moo', name: 'Moo-ving traffic', text: 'Make cows scoot 5 times', tag: 'Moos', n: 5, at: (x, z) => nearest(world.cows.map(p => [p.x, p.z]), x, z) },
   { id: 'cones', name: 'Two scoops', text: 'Follow the ice cream truck for 12 seconds', tag: 'Follow', n: 12, at: () => { const t = cars.find(c => c.kind === 'icecream'); return t ? [t.x, t.z] : null; } },
   { id: 'dip', name: 'Car wash', text: 'Splash into the sea or the river', tag: 'Splash', n: 1 },

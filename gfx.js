@@ -14,7 +14,7 @@ if (!R || !R.capabilities.isWebGL2) { $('load').textContent = 'This game needs W
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const SUN = new THREE.Vector3(-34, 58, 26), sun = new THREE.DirectionalLight(0xffffff, 1);
-sun.castShadow = true; { const n = coarse || R.capabilities.maxTextureSize < 8192 ? 2048 : 4096; sun.shadow.mapSize.set(n, n); }
+sun.castShadow = true;
 sun.shadow.bias = -.0008; sun.shadow.normalBias = .035; scene.add(sun, sun.target);
 let shSpan = 0;
 function aimSun(x, y, z, span) {
@@ -220,16 +220,39 @@ const post = new THREE.ShaderMaterial({
 });
 qs.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post)); post.uniforms.a.value = post.uniforms.b.value = null;
 /* A view is one player's window. Split screen has two, side by side or stacked. */
-let detail = coarse ? .7 : 1, quality = 1, W = 1, H = 1, PR = 1; const views = [];
+/* Graphics levels. shadow: map size; reach: how far off things still cast one; span: how much ground the shadows cover;
+   aa: edge smoothing; detail: how far you can see; cars: how far off cars are drawn; puffs: share of dust and sparks */
+const LEVELS = {
+  low:    { cars: 150, shadow: 1024, reach: 0,   span: 40, aa: 0, detail: .5,  puffs: .4 },
+  medium: { cars: 230, shadow: 2048, reach: 60,  span: 46, aa: 2, detail: .75, puffs: .75 },
+  high:   { cars: 330, shadow: 4096, reach: 80,  span: 46, aa: 4, detail: 1,   puffs: 1 },
+  ultra:  { cars: 420, shadow: 4096, reach: 130, span: 58, aa: 4, detail: 1.5, puffs: 1 }
+};
+const GFX = ['auto', ...Object.keys(LEVELS)], RES = ['auto', 50, 75, 100, 125, 150];
+let detail = 1, quality = 1, W = 1, H = 1, PR = 1, LV = LEVELS.high, gfxPick = 'auto', resPick = 'auto', autoLevel = coarse || R.capabilities.maxTextureSize < 8192 ? 'medium' : 'high'; const views = [];
+function useLevel(name) {
+  LV = LEVELS[name]; detail = LV.detail; const n = Math.min(LV.shadow, R.capabilities.maxTextureSize), s = sun.shadow;
+  if (s.mapSize.x !== n) { s.mapSize.set(n, n); if (s.map) { s.map.dispose(); s.map = null; } }
+  const type = name === 'low' ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap; if (R.shadowMap.type !== type) { R.shadowMap.type = type; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); }
+}
+function setGfx(level, res) { gfxPick = level; resPick = res; quality = 1; useLevel(level === 'auto' ? autoLevel : level); resize(); }
+// the game is running slowly: give up some sharpness first, then a graphics level, but only where the player left it on Auto
+function easeOff() {
+  if (resPick === 'auto' && quality > .5) { quality -= .17; if (gfxPick === 'auto') detail = Math.max(.5, detail-.12); }
+  else if (gfxPick === 'auto' && autoLevel !== 'low') { autoLevel = autoLevel === 'high' ? 'medium' : 'low'; const d = detail; useLevel(autoLevel); detail = Math.min(d, detail); }
+  else return false;
+  resize(); return true;
+}
 function setViews(n) { while (views.length > n) views.pop(); while (views.length < n) views.push({ cam: new THREE.PerspectiveCamera(60, 1, .3, 1500), yaw: 0, snap: true, fov: 60, shake: 0, look: new THREE.Vector3(), mode: 0, p: null, sp: 0, hurt: 0, t: 0 }); resize(); }
 function resize() {
   W = innerWidth || 1; H = innerHeight || 1; const n = views.length || 1, cols = n > 1 && W > H ? 2 : 1, rows = n > 1 && cols === 1 ? 2 : 1;
-  PR = clamp(devicePixelRatio || 1, 1.25, 2) * quality * (n > 1 ? .85 : 1); R.setPixelRatio(PR); R.setSize(W, H, false);
+  const dpr = devicePixelRatio || 1; PR = resPick === 'auto' ? clamp(dpr, 1.25, 2) * quality * (n > 1 ? .85 : 1) : Math.min(dpr*resPick/100, 4, Math.sqrt(15e6/(W*H))); // 15 million dots is about as much as any card should be asked for
+  R.setPixelRatio(PR); R.setSize(W, H, false);
   views.forEach((v, i) => { v.w = W/cols; v.h = H/rows; v.x = cols > 1 ? i*v.w : 0; v.y = rows > 1 ? i*v.h : 0; v.cam.aspect = v.w/v.h; v.cam.updateProjectionMatrix(); });
   const w = Math.max(2, Math.floor(W/cols*PR)), h = Math.max(2, Math.floor(H/rows*PR)); if (RT) RT.dispose();
-  RT = new THREE.WebGLMultipleRenderTargets(w, h, 2, { samples: 4 });
+  RT = new THREE.WebGLMultipleRenderTargets(w, h, 2, { samples: LV.aa });
   for (const x of RT.texture) { x.minFilter = x.magFilter = THREE.LinearFilter; x.generateMipmaps = false; }
-  post.uniforms.a.value = RT.texture[0]; post.uniforms.b.value = RT.texture[1]; post.uniforms.px.value.set(1/w, 1/h); post.uniforms.lw.value = PR*.95; U.uPx.value = PR;
+  post.uniforms.a.value = RT.texture[0]; post.uniforms.b.value = RT.texture[1]; post.uniforms.px.value.set(1/w, 1/h); post.uniforms.lw.value = Math.max(.75, PR*.95); U.uPx.value = Math.max(.75, PR);
 }
 addEventListener('resize', resize);
 const camNear = (x, y, z) => { let d = 1e9; for (const v of views) d = Math.min(d, Math.hypot(x-v.cam.position.x, y-v.cam.position.y, z-v.cam.position.z)); return d; };
@@ -251,7 +274,7 @@ const free = o => { o.traverse(m => { if (m.geometry) { m.geometry.dispose(); co
 const ball = (r, kind) => { const g = new THREE.SphereGeometry(1, 18, 12), n = g.attributes.position.count; g.setAttribute('aCol', new THREE.BufferAttribute(new Float32Array(n*3).map((_, i) => i%3 ? 0 : -1), 3)); g.setAttribute('aKP', new THREE.BufferAttribute(new Float32Array(n*2).map((_, i) => i%2 ? 0 : kind), 2)); return g; };
 class Puffs {
   constructor(n, kind, id) { this.n = n; this.i = 0; this.p = Array.from({ length: n }, () => ({ t: 1, l: 1 })); this.m = new THREE.InstancedMesh(ball(1, kind), toon(id), n); this.c = new THREE.Color(); for (let i = 0; i < n; i++) this.m.setColorAt(i, this.c); this.m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.m.frustumCulled = false; this.m.receiveShadow = false; this.m.count = 0; this.M = new THREE.Matrix4(); scene.add(this.m); }
-  add(x, y, z, vx, vy, vz, r, l, col, g = 0) { const i = this.i = (this.i + 1) % this.n; Object.assign(this.p[i], { x, y, z, vx, vy, vz, r, l, g, t: 0, f: g ? ground(x, z) : 0 }); this.p[i].col = col; }
+  add(x, y, z, vx, vy, vz, r, l, col, g = 0) { if (LV.puffs < 1 && Math.random() > LV.puffs) return; const i = this.i = (this.i + 1) % this.n; Object.assign(this.p[i], { x, y, z, vx, vy, vz, r, l, g, t: 0, f: g ? ground(x, z) : 0 }); this.p[i].col = col; }
   step(dt) { let live = 0; for (let i = 0; i < this.n; i++) { const p = this.p[i]; let s = 0; if (p.t < p.l) { p.t += dt; p.vy -= p.g*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.z += p.vz*dt; if (!p.g) { p.vx *= .97; p.vz *= .97; } const k = clamp(p.t/p.l, 0, 1); s = p.r * (p.g ? 1-k : Math.min(1, k*5) * (1 + k*.7) * (k > .55 ? 1-(k-.55)/.45 : 1)) * (p.g ? 1 : clamp((camNear(p.x, p.y, p.z)-3)/8, 0, 1)); if (p.g && p.y < (p.f||0)+.05) { p.y = (p.f||0)+.05; p.vy *= -.35; } } if (s <= .001) continue; this.M.makeScale(s, s, s); this.M.setPosition(p.x, p.y, p.z); this.m.setMatrixAt(live, this.M); this.m.setColorAt(live++, this.c.setRGB(...p.col)); } this.m.count = live; this.m.instanceMatrix.needsUpdate = this.m.instanceColor.needsUpdate = true; }
   clear() { for (const p of this.p) p.t = p.l; this.m.count = 0; }
 }

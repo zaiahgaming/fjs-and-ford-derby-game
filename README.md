@@ -6,7 +6,7 @@ Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive aroun
 
 ## What's in it
 
-- **14 cars:** Toyota FJ, 100 Series, Sienna, Highlander, Tacoma, Supra and Prius; Ford Focus, F-150, Crown Victoria, Mustang, Bronco, Explorer and Transit
+- **22 cars:** Toyota FJ, 100 Series, Sienna, Highlander, Tacoma, Supra, Prius, Tundra, FJ40, Corolla AE86 and MR2; Ford Focus, F-150, Crown Victoria, Mustang, Bronco, Explorer, Transit, Model T, GT40, Maverick and '32 Hot Rod
 - **5 arenas:** a dirt bowl, a frozen lake, a scrapyard, a pier you can be knocked off, and a night track
 - **Four islands to explore, joined by five long sea bridges:**
   - *Dent Island:* a city, a small town, a farm, a harbour, a snowy mountain, a desert canyon and a beach
@@ -14,7 +14,8 @@ Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive aroun
   - *Cinder Island:* a smoking volcano with a road up to the crater, hot springs and a village
   - *Rocket Island:* a runway, a giant ramp, and a rocket that takes off and lands every 100 seconds
 - **Out in the world:** 8 races (one crosses every island), 19 ramps, day and night, whales, jets, and 100 golden lug nuts to find (25 unlocks gold paint)
-- **30 goals:** ramps to jump, sights to see, cows to herd and more. Pick one and a star on the map leads you there; finishing goals unlocks four new paints
+- **Snowmen on the mountain** that come apart when you hit them: the snowballs bounce, roll downhill and burst
+- **31 goals:** ramps to jump, sights to see, cows to herd, snowmen to bowl over and more. Pick one and a star on the map leads you there; finishing goals unlocks four new paints
 - **Islanders:** drivers who keep to their lane, brake and honk, a school bus, an ice cream truck, and people on foot who always jump clear (they can never be hit)
 - **Real-world crowds:** the mix of people follows the 2020 US Census, and their skin colors come from measured ranges (see Sources)
 - **Ways to play:** solo, split screen, in the shared open world online (up to 12 players in each world), or in a private room with a code (up to 8 players)
@@ -28,6 +29,10 @@ Crumple derby: a cel-shaded demolition derby with Toyotas and Fords. Drive aroun
 | Slide | Space | Enter | B |
 
 E enters a derby or race, M opens the map, G shows your goals, T calls the tow truck, C changes camera, R looks back, H honks, N mutes, P pauses. Phones get touch controls: a thumb stick that appears wherever you touch the left side, or arrows and pedals. Pick one in the garage or on the pause screen.
+
+## Graphics settings
+
+The Settings tab in the garage has a graphics level (Auto, Low, Medium, High or Ultra) and a resolution (Auto, or 50% to 150% of your screen). Both can also be changed on the pause screen. Auto lowers them by itself if the game runs slowly.
 
 ## Run it
 

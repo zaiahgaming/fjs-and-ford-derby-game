@@ -152,6 +152,14 @@ const SPECS = {
     wr: .37, ww: .28, wx: .82, wz: [1.3, -1.3], stats: [48, 100, 84, 25], blurb: 'All engine and wing. The fastest thing on the island, if you can keep it straight.' },
   prius: { name: 'Prius', full: 'Toyota Prius', team: 'toyota', hl: 2.08, hw: .87, h: 1.48, mass: 1.45, acc: 16.2, vmax: 20.6, turn: 2.7, grip: 4.5, armor: 1.04,
     wr: .36, ww: .23, wx: .8, wz: [1.3, -1.28], stats: [48, 82, 88, 38], blurb: 'Quiet, light and grippy. Nobody ever hears it coming.' },
+  tundra: { name: 'Tundra', full: 'Toyota Tundra', team: 'toyota', hl: 2.44, hw: 1.02, h: 1.92, mass: 2.25, acc: 14, vmax: 18.8, turn: 1.9, grip: 4.2, armor: 1.03,
+    wr: .48, ww: .32, wx: .93, wz: [1.54, -1.46], lug: 1, stats: [92, 70, 38, 86], blurb: 'The biggest Toyota here. Made for towing, and for shoving F-150s.' },
+  fj40: { name: 'FJ40', full: 'Toyota Land Cruiser 40', team: 'toyota', hl: 1.9, hw: .92, h: 1.94, mass: 1.75, acc: 13.9, vmax: 17.5, turn: 2.45, grip: 4.7, armor: 1.07,
+    wr: .47, ww: .28, wx: .84, wz: [1.16, -1.14], lug: 1, stats: [66, 56, 74, 98], blurb: "The FJ's grandparent. Tiny, tough and still climbing mountains." },
+  ae86: { name: 'Corolla 86', full: 'Toyota Corolla AE86', team: 'toyota', hl: 2.02, hw: .84, h: 1.34, mass: 1.3, acc: 17, vmax: 21.6, turn: 2.85, grip: 3.5, armor: .99,
+    wr: .35, ww: .24, wx: .77, wz: [1.24, -1.2], stats: [38, 92, 98, 28], blurb: 'Feather light and always sideways. The king of the mountain road.' },
+  mr2: { name: 'MR2', full: 'Toyota MR2', team: 'toyota', hl: 2.0, hw: .86, h: 1.22, mass: 1.35, acc: 17.6, vmax: 22.4, turn: 2.8, grip: 4.2, armor: .97,
+    wr: .36, ww: .26, wx: .78, wz: [1.24, -1.18], stats: [40, 97, 95, 24], blurb: 'Two seats with the engine in the middle. Turns on a coin.' },
   focus: { name: 'Focus', full: 'Ford Focus', team: 'ford', hl: 2.04, hw: .87, h: 1.45, mass: 1.35, acc: 17, vmax: 22, turn: 2.75, grip: 4.1, armor: 1,
     wr: .36, ww: .24, wx: .8, wz: [1.26, -1.24], stats: [42, 95, 92, 35], blurb: 'Quick and nimble. Hit first, then get out of the way.' },
   f150: { name: 'F-150', full: 'Ford F-150', team: 'ford', hl: 2.42, hw: 1.01, h: 1.9, mass: 2.2, acc: 13.9, vmax: 18.6, turn: 1.9, grip: 4.3, armor: 1.02,
@@ -165,7 +173,15 @@ const SPECS = {
   explorer: { name: 'Explorer', full: 'Ford Explorer', team: 'ford', hl: 2.2, hw: .95, h: 1.74, mass: 1.85, acc: 14.5, vmax: 19, turn: 2.2, grip: 4.4, armor: 1.04,
     wr: .42, ww: .28, wx: .86, wz: [1.38, -1.32], lug: 1, stats: [70, 72, 58, 72], blurb: 'A nineties family wagon with nothing left to lose.' },
   transit: { name: 'Transit', full: 'Ford Transit', team: 'ford', hl: 2.5, hw: 1.0, h: 2.36, mass: 2.35, acc: 13, vmax: 17.6, turn: 1.9, grip: 4.6, armor: 1.08,
-    wr: .42, ww: .27, wx: .9, wz: [1.55, -1.5], stats: [96, 56, 36, 42], blurb: 'A delivery van. Today it delivers dents.' }
+    wr: .42, ww: .27, wx: .9, wz: [1.55, -1.5], stats: [96, 56, 36, 42], blurb: 'A delivery van. Today it delivers dents.' },
+  modelt: { name: 'Model T', full: 'Ford Model T', team: 'ford', hl: 1.86, hw: .84, h: 2.06, mass: 1.35, acc: 14.4, vmax: 17.4, turn: 2.8, grip: 4.4, armor: 1.12,
+    wr: .5, ww: .16, wx: .8, wz: [1.22, -1.16], stats: [42, 50, 94, 70], blurb: 'Over a hundred years old. Slow, tall and much harder to break than it looks.' },
+  gt40: { name: 'GT40', full: 'Ford GT40', team: 'ford', hl: 2.08, hw: .93, h: 1.08, mass: 1.45, acc: 17.8, vmax: 23.4, turn: 2.5, grip: 4.1, armor: .96,
+    wr: .38, ww: .31, wx: .83, wz: [1.26, -1.24], stats: [48, 100, 80, 20], blurb: 'Knee high and very fast. The one car that can outrun a Supra.' },
+  maverick: { name: 'Maverick', full: 'Ford Maverick', team: 'ford', hl: 2.2, hw: .91, h: 1.7, mass: 1.65, acc: 15.8, vmax: 20, turn: 2.4, grip: 4.3, armor: 1.02,
+    wr: .42, ww: .27, wx: .84, wz: [1.38, -1.32], lug: 1, stats: [58, 80, 70, 74], blurb: 'The little truck that does a bit of everything.' },
+  hotrod: { name: "'32 Hot Rod", full: "Ford '32 Hot Rod", team: 'ford', hl: 1.94, hw: .88, h: 1.52, mass: 1.5, acc: 18.2, vmax: 21.8, turn: 2.3, grip: 3.6, armor: 1.03,
+    wr: .42, ww: .32, wx: .8, wz: [1.3, -1.16], stats: [50, 94, 66, 32], blurb: 'A big engine with a little car around it. Nothing leaves the line faster.' }
 };
 const KINDS = Object.keys(SPECS), STAT_NAMES = ['Weight', 'Speed', 'Turning', 'Off-road'];
 
@@ -176,7 +192,8 @@ const KINDS = Object.keys(SPECS), STAT_NAMES = ['Weight', 'Speed', 'Turning', 'O
      sill, sh    bottom and top edge of the side tuck, tum   how far the side leans in at the sill and shoulder
      bowF, bowR  how much the face and tail bulge  rkF, rkR  their lean, by height
      lines       pillars from windscreen to tail, as [z at the belt, z at the roof]
-     win         one window per gap: [front, rear, bottom, top] margins, or null for a solid panel */
+     win         one window per gap: [front, rear, bottom, top] margins, or null for a solid panel
+     slim        a narrow old body with its wheels out in the open */
 const PAD = .06, DESIGNS = {
   fj: { z0: 1.94, z1: -1.95, W: [[1.94,.85],[1.84,.915],[1.5,.945],[-1.6,.945],[-1.86,.925],[-1.95,.88]], sill: .5, sh: [[1.94,1.08],[.84,1.18],[-1.95,1.18]], tuck: .05, tum: .05, bowF: .05, bowR: .03, crown: .035, bowW: .05,
     lines: [[.84,.56],[-.36,-.36],[-1.08,-1.06],[-1.95,-1.9]], ry: [1.8,1.85,1.85,1.81], wr: .81, win: [[.1,.05,.07,.12],[.05,.12,.07,.12],[.4,.24,.32,.24]], roof: WHT, clad: [.24, BLK], doors: [.8,-.34,-1.08], flare: [.085, .07, BLK], mirror: BLK, rim: 'steel',
@@ -193,6 +210,18 @@ const PAD = .06, DESIGNS = {
   tacoma: { z0: 2.06, z1: -2.14, W: [[2.06,.8],[1.95,.88],[1.7,.91],[-1.9,.915],[-2.14,.9]], sill: .5, sh: [[2.06,1.04],[1.5,1.12],[1.02,1.16],[-2.14,1.15]], tuck: .06, tum: .06, bowF: .08, bowR: .02, rkF: [[.5,0],[.9,.03],[1.04,0]], crown: .05, bowW: .08,
     lines: [[1.02,.5],[.12,.1],[-.72,-.66]], ry: [1.7,1.77,1.75], wr: .73, win: [[.13,.04,.05,.1],[.05,.12,.05,.1]], bed: 1, scoop: [1.5, .3], doors: [.96,.1,-.72], flare: [.09, .075, BLK], clad: [.16, BLK], mirror: BLK, rim: 'six',
     bar: { f: [.52,.76,.12,BLK], r: [.52,.68,.14,SIL] } },
+  tundra: { z0: 2.22, z1: -2.28, W: [[2.22,.88],[2.1,.965],[1.9,.99],[-2.0,.99],[-2.28,.97]], sill: .52, sh: [[2.22,1.16],[1.6,1.23],[1.06,1.26],[-2.28,1.24]], tuck: .07, tum: .07, bowF: .1, bowR: .02, rkF: [[.5,0],[1.0,.04],[1.16,-.02]], crown: .07, bowW: .09,
+    lines: [[1.06,.46],[.06,.04],[-.92,-.84]], ry: [1.8,1.88,1.86], wr: .78, win: [[.13,.04,.05,.1],[.05,.09,.05,.1]], bed: 1, doors: [1.0,.04,-.92], flare: [.07, .07, null], clad: [.14, BLK], mirror: SIL, rim: 'six', black: 1, bulge: .035,
+    bar: { f: [.54,.78,.13,null], r: [.54,.74,.14,SIL] } },
+  fj40: { z0: 1.72, z1: -1.72, W: [[1.72,.7],[1.62,.74],[.9,.78],[.7,.84],[-1.6,.86],[-1.72,.83]], sill: .56, sh: [[1.72,1.1],[.62,1.18],[-1.72,1.18]], tuck: .03, tum: .03, bowF: .015, bowR: .015, crown: .05, bowW: .02,
+    lines: [[.62,.5],[-.34,-.34],[-1.72,-1.68]], ry: [1.79,1.83,1.81], wr: .76, win: [[.07,.05,.06,.12],[.08,.1,.08,.14]], roof: WHT, doors: [.6,-.34], flare: [.15, .04, null], mirror: SIL, rim: 'steel',
+    bar: { f: [.52,.68,.15,WHT], r: [.52,.66,.1,WHT] } },
+  ae86: { z0: 1.82, z1: -1.86, W: [[1.82,.74],[1.72,.79],[1.45,.82],[-1.5,.825],[-1.76,.8],[-1.86,.76]], sill: .27, sh: [[1.82,.7],[1.4,.8],[.82,.87],[-1.0,.91],[-1.86,.92]], tuck: .06, tum: .06, bowF: .05, bowR: .04, rkF: [[.3,0],[.5,.02],[.7,-.05]], crown: .035, bowW: .08,
+    lines: [[.82,.2],[-.4,-.42],[-1.64,-.92]], ry: [1.25,1.31,1.27], wr: .6, win: [[.13,.04,.06,.11],[.07,.3,.1,.16]], trunk: 1, doors: [.74,-.48], flare: [.02, .035, null], clad: [.42, BLK], mirror: BLK, rim: 'multi', black: 1,
+    bar: { f: [.27,.52,.09,BLK], r: [.3,.56,.09,BLK] } },
+  mr2: { z0: 1.78, z1: -1.84, W: [[1.78,.64],[1.66,.76],[1.4,.82],[.9,.835],[0,.825],[-1.2,.85],[-1.66,.83],[-1.84,.76]], sill: .23, sh: [[1.78,.58],[1.4,.71],[.86,.82],[0,.88],[-1.1,.93],[-1.84,.9]], tuck: .07, tum: .09, bowF: .18, bowR: .06, rkF: [[.25,0],[.42,.03],[.58,-.05]], crown: .06, bowW: .15,
+    lines: [[.9,.08],[-.36,-.36],[-.86,-.72]], ry: [1.12,1.2,1.17], wr: .56, win: [[.2,.04,.06,.12],[.12,.2,.12,.2]], trunk: 1, doors: [.84,-.42], flare: [.03, .045, null], mirror: null, rim: 'five', black: 1, spoiler: 1,
+    bar: { f: [.2,.44,.06,null], r: [.27,.56,.07,null] } },
   focus: { z0: 1.8, z1: -1.88, W: [[1.8,.62],[1.68,.74],[1.45,.82],[1.0,.86],[-1.3,.86],[-1.7,.83],[-1.88,.74]], sill: .29, sh: [[1.8,.72],[1.4,.86],[1.0,.95],[-.9,1.02],[-1.88,1.04]], tuck: .08, tum: .09, bowF: .18, bowR: .08, rkF: [[.3,0],[.5,.03],[.72,-.06]], crown: .055, bowW: .12,
     lines: [[1.0,.14],[-.24,-.28],[-1.04,-.98],[-1.88,-1.5]], ry: [1.33,1.4,1.39,1.3], wr: .62, win: [[.16,.03,.05,.1],[.03,.06,.05,.1],[.1,.42,.12,.18]], doors: [.94,-.26,-1.02], flare: [.03, .04, null], mirror: null, rim: 'five', black: 1, spoiler: 1,
     bar: { f: [.25,.52,.06,null], r: [.3,.62,.07,null] } },
@@ -203,13 +232,13 @@ const PAD = .06, DESIGNS = {
     lines: [[.96,.18],[-.12,-.16],[-.92,-.86],[-1.6,-1.06]], ry: [1.31,1.38,1.38,1.32], wr: .65, win: [[.14,.04,.05,.1],[.04,.06,.05,.1],null], trunk: 1, doors: [.9,-.14,-.96], flare: [.02, .035, null], mirror: null, rim: 'hub', belt: SIL,
     bar: { f: [.32,.58,.11,null], r: [.34,.6,.1,null] } },
   supra: { z0: 1.88, z1: -1.96, W: [[1.88,.62],[1.76,.77],[1.45,.87],[1.0,.89],[0,.865],[-1.2,.905],[-1.7,.875],[-1.96,.76]], sill: .23, sh: [[1.88,.6],[1.5,.74],[1.0,.83],[.6,.865],[-.4,.89],[-1.3,.95],[-1.96,.93]], tuck: .07, tum: .1, bowF: .22, bowR: .1, rkF: [[.25,0],[.45,.03],[.6,-.05]], crown: .075, bowW: .15,
-    lines: [[.72,-.1],[-.62,-.6],[-1.66,-.78]], ry: [1.17,1.22,1.18], wr: .56, win: [[.24,.04,.06,.13],[.06,.5,.12,.22]], doors: [.66,-.7], flare: [.035, .05, null], mirror: null, rim: 'five', black: 1, bulge: .03,
+    lines: [[.72,-.1],[-.62,-.6],[-1.66,-.78]], ry: [1.17,1.22,1.18], wr: .56, win: [[.24,.04,.06,.13],[.06,.5,.12,.22]], trunk: 1, doors: [.66,-.7], flare: [.035, .05, null], mirror: null, rim: 'five', black: 1, bulge: .03,
     bar: { f: [.2,.44,.06,null], r: [.26,.56,.07,null] } },
   prius: { z0: 1.8, z1: -1.92, W: [[1.8,.6],[1.68,.73],[1.45,.81],[1.0,.86],[-1.3,.86],[-1.7,.83],[-1.92,.75]], sill: .28, sh: [[1.8,.72],[1.45,.86],[1.12,.97],[.6,1.0],[-1,1.07],[-1.92,1.1]], tuck: .08, tum: .09, bowF: .19, bowR: .07, rkF: [[.3,0],[.55,.02],[.72,-.06]], crown: .06, bowW: .14,
     lines: [[1.14,.02],[-.12,-.16],[-1.02,-.92],[-1.92,-1.42]], ry: [1.35,1.46,1.42,1.3], wr: .6, win: [[.2,.03,.05,.1],[.03,.05,.05,.1],[.1,.4,.1,.16]], doors: [.98,-.16,-1.0], flare: [.02, .035, null], mirror: null, rim: 'multi', black: 1,
     bar: { f: [.24,.5,.06,null], r: [.3,.64,.07,null] } },
   mustang: { z0: 2.02, z1: -2.04, W: [[2.02,.78],[1.92,.85],[1.6,.885],[.6,.9],[-.4,.89],[-1.2,.93],[-1.8,.9],[-2.04,.82]], sill: .31, sh: [[2.02,.84],[1.5,.9],[.7,.94],[-.5,.94],[-1.15,1.0],[-1.7,.97],[-2.04,.9]], tuck: .09, tum: .07, bowF: .05, bowR: .03, rkF: [[.35,-.05],[.6,0],[.84,.07]], crown: .05, bowW: .12,
-    lines: [[.68,.2],[-.44,-.48],[-1.62,-.72]], ry: [1.24,1.31,1.27], wr: .6, win: [[.12,.04,.06,.12],[.1,.52,.16,.24]], doors: [.62,-.52], scoop: [1.36,.22], flare: [.025, .04, null], mirror: SIL, rim: 'five', belt: SIL,
+    lines: [[.68,.2],[-.44,-.48],[-1.62,-.72]], ry: [1.24,1.31,1.27], wr: .6, win: [[.12,.04,.06,.12],[.1,.52,.16,.24]], trunk: 1, doors: [.62,-.52], scoop: [1.36,.22], flare: [.025, .04, null], mirror: SIL, rim: 'five', belt: SIL,
     bar: { f: [.4,.55,.09,SIL], r: [.42,.57,.09,SIL] } },
   bronco: { z0: 1.88, z1: -1.9, W: [[1.88,.88],[1.8,.93],[1.5,.95],[-1.6,.95],[-1.82,.935],[-1.9,.9]], sill: .52, sh: [[1.88,1.12],[.8,1.17],[-1.9,1.17]], tuck: .05, tum: .035, bowF: .03, bowR: .02, crown: .03, bowW: .04,
     lines: [[.8,.6],[-.4,-.4],[-1.9,-1.86]], ry: [1.8,1.84,1.82], wr: .84, win: [[.08,.05,.06,.12],[.05,.08,.06,.12]], roof: BLK, clad: [.2, BLK], doors: [.76,-.42], flare: [.1, .085, BLK], mirror: BLK, rim: 'six', black: 1,
@@ -219,7 +248,19 @@ const PAD = .06, DESIGNS = {
     bar: { f: [.44,.72,.1,hex('#d8c49a')], r: [.44,.7,.1,hex('#d8c49a')] } },
   transit: { z0: 2.2, z1: -2.38, W: [[2.2,.76],[2.08,.87],[1.8,.945],[1.4,.965],[-2.1,.965],[-2.38,.94]], sill: .38, sh: [[2.2,.98],[1.8,1.12],[1.36,1.25],[.3,1.3],[-2.38,1.3]], tuck: .05, tum: .04, bowF: .13, bowR: .03, rkF: [[.4,0],[.7,.02],[.98,-.04]], crown: .06, bowW: .13,
     lines: [[1.42,.72],[.32,.3],[-1.0,-1.0],[-2.38,-2.33]], ry: [2.12,2.27,2.3,2.27], wr: .86, win: [[.17,.05,.05,.3],null,null], doors: [1.24,.28,-1.0], flare: [.02, .04, BLK], clad: [.16, BLK], mirror: BLK, rim: 'hub',
-    seat: .74, bar: { f: [.36,.66,.1,BLK], r: [.4,.62,.11,BLK] } }
+    seat: .74, bar: { f: [.36,.66,.1,BLK], r: [.4,.62,.11,BLK] } },
+  modelt: { z0: 1.5, z1: -1.52, W: [[1.5,.4],[.8,.5],[.56,.64],[.3,.68],[-1.4,.68],[-1.52,.64]], sill: .66, sh: [[1.5,1.2],[.6,1.24],[-1.52,1.26]], tuck: .02, tum: .05, bowF: .01, bowR: .05, crown: .06, bowW: .01,
+    lines: [[.5,.42],[-.38,-.38],[-1.52,-1.48]], ry: [1.92,1.98,1.94], wr: .64, win: [[.08,.06,.08,.12],[.12,.16,.12,.16]], roof: BLK, doors: [.46,-.38], flare: [.02, .02, BLK], mirror: SIL, rim: 'wood', seat: .0, slim: 1,
+    bar: { f: [.5,.58,.05,BLK], r: [.52,.6,.05,BLK] } },
+  gt40: { z0: 1.84, z1: -1.92, W: [[1.84,.6],[1.72,.75],[1.4,.88],[.9,.88],[0,.85],[-1.2,.9],[-1.7,.88],[-1.92,.8]], sill: .2, sh: [[1.84,.46],[1.5,.66],[1.26,.72],[.8,.68],[.3,.7],[-.7,.78],[-1.24,.8],[-1.92,.74]], tuck: .08, tum: .1, bowF: .2, bowR: .04, rkF: [[.2,0],[.34,.04],[.46,-.06]], crown: .05, bowW: .22,
+    lines: [[.86,.16],[-.34,-.34],[-1.5,-.72]], ry: [1.0,1.06,1.03], wr: .5, win: [[.22,.05,.07,.12],[.14,.6,.2,.3]], trunk: 1, doors: [.72,-.4], flare: [.03, .05, null], mirror: null, rim: 'six', black: 1, bulge: .0,
+    bar: { f: [.18,.33,.04,null], r: [.26,.46,.05,null] } },
+  maverick: { z0: 1.98, z1: -2.06, W: [[1.98,.8],[1.86,.87],[1.6,.89],[-1.85,.89],[-2.06,.86]], sill: .44, sh: [[1.98,1.02],[1.5,1.08],[1.0,1.12],[-2.06,1.13]], tuck: .06, tum: .06, bowF: .09, bowR: .02, rkF: [[.4,0],[.85,.03],[1.02,-.02]], crown: .05, bowW: .1,
+    lines: [[1.0,.36],[0,-.03],[-1.0,-.92]], ry: [1.58,1.65,1.63], wr: .7, win: [[.13,.04,.05,.1],[.04,.1,.05,.1]], bed: 1, doors: [.94,-.02,-.98], flare: [.05, .06, BLK], clad: [.2, BLK], mirror: BLK, rim: 'five', black: 1,
+    bar: { f: [.46,.66,.09,BLK], r: [.46,.64,.1,BLK] } },
+  hotrod: { z0: 1.5, z1: -1.7, W: [[1.5,.3],[.7,.46],[.4,.6],[0,.64],[-1.1,.64],[-1.5,.58],[-1.7,.46]], sill: .4, sh: [[1.5,.94],[.4,1.0],[-.9,1.02],[-1.4,.98],[-1.7,.84]], tuck: .04, tum: .07, bowF: .03, bowR: .1, crown: .06, bowW: .03,
+    lines: [[.36,.2],[-.44,-.42],[-.98,-.86]], ry: [1.4,1.45,1.42], wr: .55, win: [[.1,.06,.1,.16],null], trunk: 1, doors: [.32,-.46], flare: [.0, .01, null], mirror: SIL, rim: 'five', belt: WHT, slim: 1,
+    bar: { f: [.42,.5,.05,SIL], r: [.44,.54,.05,SIL] } }
 };
 
 function buildFrom(k, paint) {
@@ -232,18 +273,19 @@ function buildFrom(k, paint) {
   const zc = D.lines[0][0], zr = D.lines[D.lines.length-1][0], ease = (a, q, x) => { x = Math.max(0, Math.min(1, (x-a)/(q-a))); return x*x*(3-2*x); };
   const T = (u, z) => [u*X(z, sh(z)), sh(z) + D.crown*bow(u)*ease(z0+D.bowF, z0-.35, z)*ease(z1-D.bowR, z1+.3, z), z];
   // sides: the lower edge climbs over the wheels, so the arches are real openings
-  const low = z => { let y = sill(z); for (const w of S.wz) { const d = Math.abs(z-w); if (d < RR) y = Math.max(y, wr + Math.sqrt(RR*RR-d*d)); } return Math.min(y, sh(z)-.05); };
+  const low = z => { let y = sill(z); if (!D.slim) for (const w of S.wz) { const d = Math.abs(z-w); if (d < RR) y = Math.max(y, wr + Math.sqrt(RR*RR-d*d)); } return Math.min(y, sh(z)-.05); };
   const zs = [z0, z1, ...D.doors]; for (const w of S.wz) for (let i = 0; i <= 10; i++) zs.push(w + RR*Math.cos(i/10*Math.PI)); for (const z of steps(z0, z1, 24)) if (!zs.some(q => Math.abs(q-z) < .07)) zs.push(z); zs.sort((p, q) => q-p);
   const seg = z => { let i = 0; while (i < D.doors.length && z < D.doors[i]) i++; return i; }, cv = D.clad ? D.clad[0] : 0, vs = D.clad ? [0, cv, .4, .56, .7, .84, 1] : [0, .2, .4, .56, .7, .84, 1];
   for (const s of [-1, 1]) {
     b.sheet(zs, vs, (z, v) => { const a = low(z), y = a + (sh(z)-a)*v; return [s*X(z, y), y, z]; }, { cell: (i, j) => { const z = (zs[i]+zs[i+1])/2, cl = D.clad && j === 0; return { col: cl ? D.clad[1] : c, kind: cl ? 0 : 1, part: cl ? 2 : 4 + seg(z) + (s > 0 ? 0 : 5) }; } });
     // arch lips and the dark liner behind them
-    for (const w of S.wz) { const [fo, fw, fc] = D.flare, a0 = Math.asin(Math.max(-.9, Math.min(.9, (sill(w)-wr)/RR))), A = steps(a0, Math.PI-a0, 14), at = (a, r, o) => { const z = w+Math.cos(a)*r, y = wr+Math.sin(a)*r; return [s*(X(Math.max(z1, Math.min(z0, z)), Math.max(sill(z), Math.min(sh(z), y)))+o), y, z]; }, keep = b.ctr; b.ctr = [0, wr, w];
+    if (!D.slim) for (const w of S.wz) { const [fo, fw, fc] = D.flare, a0 = Math.asin(Math.max(-.9, Math.min(.9, (sill(w)-wr)/RR))), A = steps(a0, Math.PI-a0, 14), at = (a, r, o) => { const z = w+Math.cos(a)*r, y = wr+Math.sin(a)*r; return [s*(X(Math.max(z1, Math.min(z0, z)), Math.max(sill(z), Math.min(sh(z), y)))+o), y, z]; }, keep = b.ctr; b.ctr = [0, wr, w];
       const pr = [[0, -.34], [0, fo], [fw*.7, fo], [fw, -.01]]; b.part = 20+(s > 0 ? 1 : 0); b.sheet(A, [0, 1, 2, 3], (a, v) => { const i = Math.max(0, Math.min(2, Math.floor(v))), f = v-i; return at(a, RR+pr[i][0]+(pr[i+1][0]-pr[i][0])*f, pr[i][1]+(pr[i+1][1]-pr[i][1])*f); }, { cell: (i, j) => j ? { col: fc || c, kind: fc ? 0 : 1, part: 22 } : { col: [.09,.08,.12], kind: 0, part: 23 }, out: s > 0 ? 1 : -1 }); b.ctr = keep; }
   }
   // chassis: the dark mass you see behind the wheels and under the sills
   b.part = 24; { const y0 = sill(0)-.05, y1 = Math.min(sh(0)*.8, sh(z0)-.2, sh(z1)-.12); b.box(0, (y0+y1)/2, (z0+z1)/2, 2*(W(0)-.36), y1-y0, z0-z1-.2, [.10,.09,.13]); }
-  b.box(0, sill(0)+.03, (S.wz[0]+S.wz[1])/2, 2*W(0)-.16, .08, S.wz[0]-S.wz[1]-RR*2, [.10,.09,.13]);
+  if (D.slim) for (const z of S.wz) { b.part = 29; b.tube([-S.wx, wr, z], [S.wx, wr, z], .045, DRK, 0, 8); for (const s of [-1, 1]) b.box(s*.24, (wr+sill(z))/2, z, .07, Math.abs(sill(z)-wr)+.12, .34, DRK); } // wheels stand outside a narrow body, on bare axles
+  else b.box(0, sill(0)+.03, (S.wz[0]+S.wz[1])/2, 2*W(0)-.16, .08, S.wz[0]-S.wz[1]-RR*2, [.10,.09,.13]);
   // face and tail; what sits behind the bumpers is bare and dark
   const us = steps(-1, 1, 12); for (const [f, z, br] of [[F, z0, D.bar.f], [Q, z1, D.bar.r]]) { const a = sill(z), h = sh(z), y1 = Math.min(h-.1, br[1]-.03); b.part = z > 0 ? 25 : 27; b.sheet(us, [a, y1, (y1+h)/2, h], f, { cell: (i, j) => j ? { col: c, kind: 1 } : { col: DRK, kind: 0, part: z > 0 ? 26 : 28 } }); }
   // deck: wings beside the bonnet, then the boot or the load bed
@@ -333,6 +375,49 @@ const FACES = {
       b.next(); b.pipe([[s*.72,1.1,-.92],[s*.7,1.86,-.98],[s*.72,1.18,-1.75]], .042, BLK, 0, 8); });
     b.next(); b.tube([-.7,1.86,-.98], [.7,1.86,-.98], .042, BLK, 0, 8); for (const x of [-.48,-.16,.16,.48]) { b.next(); b.box(x, 1.98, -.96, .25, .16, .12, BLK); b.next(); b.box(x, 1.98, -.893, .2, .115, .02, hex('#ffb52e'), 3); } b.next(); b.ctr = [0,1.3,-1.55]; tyre(b, .1, 1.16, -1.56, .4, .24, 'flat');
     b.ctr = [0,.8,0]; fp(Q, rect(-.12, .12, 1.0, 1.06), .02, BLK, 0, { nu: 1, nv: 1 }); fp(Q, rect(-.78, .78, .74, 1.1), .012, c, 1, { nu: 3 }); fb.q(-.6, .6, .15, .6, .014, DRK, 0, { nu: 6 }); fb.q(-.5, .5, -.5, .1, .02, SIL, 1, { nu: 5, nv: 1 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.82, .5, .07, .025, hex('#ffb52e'), 3, .4, 10); } rb.q(-.35, .35, .7, .95, .016, BLK, 0, { nu: 3, nv: 1 }); },
+  tundra({ b, c, fb, rb, h, F, Q, L, T, C, rect, both, fp, sh }) {
+    // a tall chrome mouth with a body-colour nose above it
+    fp(F, [[-.54,.8],[.54,.8],[.64,1.0],[-.64,1.0]], .035, SIL, 1, { nu: 7 }); fp(F, [[-.64,1.0],[.64,1.0],[.56,1.15],[-.56,1.15]], .035, SIL, 1, { nu: 7 }); fp(F, [[-.5,.83],[.5,.83],[.595,1.0],[-.595,1.0]], .046, BLK, 0, { nu: 7 }); fp(F, [[-.595,1.0],[.595,1.0],[.52,1.12],[-.52,1.12]], .046, BLK, 0, { nu: 7 });
+    for (const y of [.88,.94,1.06]) fp(F, rect(-.52, .52, y-.012, y+.012), .06, SIL, 1, { nu: 6, nv: 1 }); fp(F, rect(-.56, .56, .985, 1.02), .066, SIL, 1, { nu: 6, nv: 1 }); b.next(); b.disc(F, 0, 1.0, .09, .078, SIL, 1, .3, 16); b.next(); b.disc(F, 0, 1.0, .055, .09, BLK, 0, .2, 12);
+    both((s, l) => { fp(F, [[s*.68,.84],[s*.985,.86],[s*.985,1.14],[s*.62,1.14]], .025, BLK, 0, { nu: 3 }); fp(F, [[s*.72,1.01],[s*.97,1.01],[s*.97,1.115],[s*.67,1.115]], .038, LMP, 3, { nu: 3 }); fp(F, rect(s*.74, s*.97, .885, .975), .038, LMP, 3, { nu: 3 }); fp(l, rect(2.2, 1.96, .9, 1.12), .022, AMB, 3, { nu: 2, nv: 1 });
+      fp(Q, rect(s*.99, s*.84, .8, 1.2), .03, RED, 0, { nu: 1, nv: 3 }); fp(Q, rect(s*.98, s*.85, .93, 1.02), .036, WHT, 0, { nu: 1, nv: 1 }); b.next(); b.tube([s*1.0,.42,1.0], [s*1.0,.42,-.86], .055, SIL, 1, 8); for (const z of [.8,-.05,-.75]) b.tube([s*1.0,.42,z], [s*.74,.5,z], .03, DRK, 0, 5); fp(l, rect(.98, -.88, .72, .76), .018, c, 1, { nu: 7, nv: 1 }); });
+    // a pressed name panel on the tailgate, and two surfboards on their way to the beach
+    fp(Q, rect(-.74, .74, .78, 1.18), .012, c, 1, { nu: 3 }); fp(Q, rect(-.52, .52, .88, .96), .02, BLK, 0, { nu: 3, nv: 1 }); fp(Q, rect(-.12, .12, 1.07, 1.13), .022, SIL, 1, { nu: 1, nv: 1 });
+    [['#16b3a6', '#fdf6e6', .3], ['#ff5fa2', '#ffd23f', -.3]].forEach(([p, q, x], i) => { const P = (lift, w) => (t, u) => { const k = Math.sin(Math.PI*Math.min(1, Math.max(0, t)))**.55; return [x+u*.25*w*k, .96+lift+t*1.06+.05*(1-u*u)*(lift ? 1 : -.4), -2.16+t*1.14-lift]; }; for (const e of [0, .035]) { b.next(); b.sheet(steps(0, 1, 14), steps(-1, 1, 6), P(e, 1), { col: hex(p), kind: 1, out: 0 }); } b.next(); b.sheet(steps(.04, .96, 12), [-1, 0, 1], P(.046, .22), { col: hex(q), kind: 1, out: 0 }); });
+    fb.q(-.62, .62, .1, .5, .014, BLK, 0, { nu: 6 }); for (const s of [-1, 1]) { fb.q(s*.72, s*.98, .16, .66, .014, BLK, 0, { nu: 2 }); fb.next(); fb.disc(fb.P, s*.85, .42, .065, .025, LMP, 3, .3, 10); fb.next(); fb.tube([s*.42,.5,2.33], [s*.42,.5,2.44], .034, RED, 1); } rb.q(-.4, .4, .72, .94, .016, BLK, 0, { nu: 3, nv: 1 }); },
+  fj40({ b, c, fb, rb, h, F, Q, L, T, C, Rf, rect, both, fp, S, sh, n }) {
+    // the white bezel: a wide oval with both lamps in it
+    fp(F, rect(-.93, .93, .8, 1.06), .02, WHT, 1, { nu: 8 }); fp(F, rect(-.5, .5, .84, 1.02), .032, BLK, 0, { nu: 6 }); for (let i = 0; i < 4; i++) fp(F, rect(-.48, .48, .862+i*.04, .876+i*.04), .044, DRK, 1, { nu: 5, nv: 1 }); fp(F, rect(-.3, .3, .915, .95), .056, WHT, 1, { nu: 3, nv: 1 });
+    both((s, l) => { b.next(); b.disc(F, s*.71, .93, .115, .04, SIL, 1, 0, 18); b.next(); b.disc(F, s*.71, .93, .094, .056, LMP, 3, .35, 18); b.next(); b.lathe([[.001,.09],[.05,.07],[.065,0]], AMB, 3, 10, 'y', [s*.83, 1.13, 1.42]); fp(Q, rect(s*.97, s*.83, .76, .98), .03, RED, 0, { nu: 1, nv: 2 }); fp(Q, rect(s*.96, s*.84, .84, .9), .036, WHT, 0, { nu: 1, nv: 1 });
+      // a flat step along the sill, bonnet catches and wing mirrors on stalks
+      b.next(); b.box(s*.88, .5, .02, .2, .05, 1.2, BLK); for (let i = 0; i < 5; i++) { b.next(); b.box(s*.88, .53, .02+(i-2)*.22, .15, .015, .05, SIL, 1); } h.next(); h.box(s*.6, T(.8, 1.3)[1]+.01, 1.3, .05, .06, .12, BLK); fp(C(s), [[1.86,.12],[1.97,.12],[1.97,.8],[1.86,.8]], .012, GLS, 2, { nu: 1, nv: 3 }); fp(l, rect(-.4, -1.62, 1.03, 1.06), .014, WHT, 1, { nu: 7, nv: 1 }); });
+    // roof rack with a rolled tent, a shovel and a light bar
+    b.next(); for (const s of [-1, 1]) { b.tube([s*.62,1.99,.3], [s*.62,1.99,-1.5], .024, BLK); for (const z of [.2,-.65,-1.4]) b.tube([s*.62,1.82,z], [s*.62,1.99,z], .02, BLK, 0, 4); } for (const z of [.3,-.3,-.9,-1.5]) b.tube([-.62,1.99,z], [.62,1.99,z], .02, BLK, 0, 4);
+    b.next(); b.tube([-.5,2.12,-1.2], [.5,2.12,-1.2], .12, hex('#7f9440'), 0, 12); for (const x of [-.3,.3]) { b.next(); b.tube([x-.03,2.12,-1.2], [x+.03,2.12,-1.2], .128, hex('#7a5a3c'), 0, 12); } b.next(); b.tube([.44,2.03,.1], [.44,2.03,-.85], .018, hex('#c98a4b'), 0, 6); b.next(); b.box(.44, 2.04, .2, .17, .02, .22, SIL, 1);
+    for (const x of [-.24, 0]) { b.next(); b.lathe([[.001,0],[.07,0],[.08,.06]], BLK, 0, 10, 'y', [x,1.99,.33]); b.next(); b.disc((a, q) => [a, q, .37], x, 2.06, .07, .012, hex('#ffe9a0'), 3, .4, 10); }
+    // winch in the bumper, tow rings, a spare on the back door
+    fb.next(); fb.tube([-.2,.72,1.86], [.2,.72,1.86], .075, SIL, 1, 12); for (const s of [-1, 1]) { fb.next(); fb.box(s*.25, .72, 1.86, .07, .18, .18, DRK, 1); fb.next(); fb.tube([s*.5,.6,1.84], [s*.5,.6,1.94], .032, RED, 1); } const sp = b.spare = new Builder(); tyre(sp, .12, 1.12, -1.9, .43, .2); },
+  ae86({ b, c, fb, rb, h, F, Q, L, T, C, rect, both, fp, n, wrr, sh, X }) {
+    fp(F, rect(-.98, .98, .57, .67), .012, BLK, 0, { nu: 9, nv: 1 }); fp(F, rect(-.42, .42, .6, .612), .022, SIL, 1, { nu: 5, nv: 1 }); b.next(); b.disc(F, 0, .64, .032, .024, RED, 1, .3, 10);
+    both((s, l) => { fp(F, rect(s*.7, s*.97, .585, .655), .022, AMB, 3, { nu: 2, nv: 1 }); fp(l, rect(1.8, 1.62, .575, .645), .016, AMB, 3, { nu: 1, nv: 1 });
+      // pop-up lamps, wide awake. They sit on the bonnet and leave with it
+      const p = T(s*.66, 1.52); h.next(); h.box(p[0], p[1]+.055, 1.53, .3, .15, .2, c, 1); h.next(); h.box(p[0], p[1]+.06, 1.635, .26, .11, .02, BLK); h.next(); h.box(p[0], p[1]+.06, 1.65, .225, .08, .02, LMP, 3);
+      fp(Q, rect(s*.98, s*.42, .64, .82), .016, BLK, 0, { nu: 4 }); fp(Q, rect(s*.96, s*.62, .66, .8), .026, RED, 0, { nu: 3 }); fp(Q, rect(s*.6, s*.45, .735, .8), .026, WHT, 0, { nu: 1, nv: 1 }); fp(Q, rect(s*.6, s*.45, .66, .725), .026, AMB, 0, { nu: 1, nv: 1 }); fp(l, rect(1.76, -1.8, .545, .565), .014, WHT, 0, { nu: 12, nv: 1 }); fp(C(s), [[1.76,.2],[1.86,.2],[1.86,.6],[1.8,.6]], .014, BLK, 0, { nu: 1, nv: 2 }); });
+    // ducktail, a wiper on the hatch and one fat pipe
+    b.next(); b.sheet(steps(-1, 1, 10), [0,1,2,3], (u, v) => { const e = v < 1 ? v : v > 2 ? 3-v : 1; return [u*.74, .955+.012*(1-u*u)+.075*e*(v > 1.5 ? 1 : .35), -1.62-(v/3)*.24]; }, { col: BLK, kind: 1 }); { const p = wrr(-.1, .08), q = wrr(.4, .34); b.next(); b.tube([p[0],p[1]+.02,p[2]-.03], [q[0],q[1]+.03,q[2]-.03], .012, BLK, 0, 4); }
+    b.next(); b.lathe([[.001,0],[.055,0],[.062,.18],[.045,.18]], SIL, 1, 12, 'z', [.42,.27,-2.0]); fp(Q, rect(-.36, .36, .66, .8), .014, DRK, 0, { nu: 4 });
+    fb.q(-.6, .6, .14, .42, .012, DRK, 0, { nu: 6 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.78, .52, .085, .02, SIL, 1, 0, 14); fb.next(); fb.disc(fb.P, s*.78, .52, .068, .034, hex('#ffd23f'), 3, .35, 14); } fb.q(-1.2, 1.2, .8, .88, .012, WHT, 0, { nu: 10, nv: 1 }); rb.q(-1.2, 1.2, .8, .88, .012, WHT, 0, { nu: 10, nv: 1 }); },
+  mr2({ b, c, dk, fb, rb, h, F, Q, L, T, C, rect, both, fp, wrr }) {
+    fp(F, rect(-.3, .3, .5, .52), .012, BLK, 0, { nu: 4, nv: 1 }); b.next(); b.disc(F, 0, .555, .042, .02, SIL, 1, .3, 12);
+    both((s, l) => { fp(F, [[s*.56,.44],[s*.99,.45],[s*.99,.53],[s*.6,.52]], .016, BLK, 0, { nu: 4 }); fp(F, [[s*.6,.455],[s*.8,.46],[s*.8,.52],[s*.62,.51]], .026, LMP, 3, { nu: 2, nv: 1 }); fp(F, [[s*.82,.46],[s*.98,.465],[s*.98,.52],[s*.82,.518]], .026, AMB, 3, { nu: 2, nv: 1 }); fp(l, [[1.76,.45],[1.56,.47],[1.56,.55],[1.76,.53]], .016, AMB, 3, { nu: 2, nv: 1 });
+      // closed pop-up lids, and the big scoops that feed the engine behind the seats
+      h.next(); h.patch(T, rect(s*.44, s*.8, 1.62, 1.34), .02, dk, 1, { nu: 3, nv: 3 }); h.next(); h.patch(T, rect(s*.47, s*.77, 1.6, 1.36), .028, c, 1, { nu: 3, nv: 3 }); fp(l, [[-.5,.5],[-.78,.46],[-.78,.78],[-.6,.8]], .018, BLK, 0, { nu: 2, nv: 3 }); for (const y of [.56,.64,.72]) fp(l, rect(-.58, -.77, y-.01, y+.01), .03, c, 1, { nu: 1, nv: 1 });
+      fp(Q, rect(s*.98, s*.5, .68, .84), .016, BLK, 0, { nu: 4 }); for (const u of [.6,.76]) { b.next(); b.disc(Q, s*u, .76, .058, .03, RED, 0, .3, 14); } b.next(); b.disc(Q, s*.9, .76, .05, .03, AMB, 0, .3, 12); fp(l, rect(.8, -.42, .29, .33), .018, dk, 1, { nu: 6, nv: 1 }); });
+    // slats over the engine
+    for (let i = 0; i < 6; i++) { b.next(); b.sheet([-1, 0, 1], [0, 1], (u, v) => { const z = -1.0-i*.085-.06*v, p = T(u*.62, z); return [p[0], p[1]+.012+.03*v, z]; }, { col: BLK, kind: 0, out: 0 }); }
+    for (const s of [-1, 1]) { b.next(); b.box(s*.6, 1.02, -1.66, .05, .24, .13, c, 1); } b.next(); b.sheet(steps(-1, 1, 10), [0,1,2,3], (u, v) => { const e = v < 1 ? v : v > 2 ? 3-v : 1; return [u*.8, 1.14+.015*(1-u*u)+(v > 1.4 ? .045 : 0)*e, -1.68+(1.5-v)*.1]; }, { col: c, kind: 1 }); fp(Q, rect(-.44, .44, .7, .82), .014, DRK, 0, { nu: 5 });
+    for (const x of [-.36,.36]) { b.next(); b.lathe([[.001,0],[.045,0],[.052,.16],[.036,.16]], SIL, 1, 12, 'z', [x,.27,-1.98]); }
+    fb.next(); fb.patch(fb.P, [[-.42,.16],[.42,.16],[.36,.6],[-.36,.6]], .012, BLK, 0, { nu: 6 }); for (const s of [-1, 1]) { fb.next(); fb.patch(fb.P, [[s*.6,.2],[s*1.0,.22],[s*1.0,.56],[s*.66,.62]], .012, BLK, 0, { nu: 3 }); fb.next(); fb.disc(fb.P, s*.84, .4, .045, .022, LMP, 3, .3, 10); } rb.q(-.7, .7, .02, .28, .012, BLK, 0, { nu: 7 }); },
   focus({ b, c, dk, fb, rb, F, Q, L, rect, both, fp, C, Rf, n, wrr }) {
     fp(F, rect(-.42, .42, .575, .6), .012, BLK, 0, { nu: 6, nv: 1 }); b.next(); b.disc(F, 0, .655, .05, .022, SIL, 1, .3, 14);
     both((s, l) => { fp(F, [[s*.55,.55],[s*.99,.58],[s*.99,.72],[s*.72,.68]], .018, BLK, 0, { nu: 4 }); fp(F, [[s*.63,.575],[s*.98,.6],[s*.98,.7],[s*.76,.67]], .028, LMP, 3, { nu: 4 }); fp(l, [[1.79,.58],[1.5,.69],[1.3,.835],[1.79,.71]], .018, LMP, 3, { nu: 4 }); fp(l, [[1.55,.67],[1.44,.72],[1.3,.83],[1.48,.785]], .026, AMB, 3, { nu: 1, nv: 1 });
@@ -398,7 +483,51 @@ const FACES = {
       // big friendly parcel on the side
       const f = C(s), K = hex('#e0a860'); fp(f, [[1.32,.12],[2.62,.12],[2.62,.8],[1.32,.8]], .012, hex('#fbf7ec'), 1, { nu: 8, nv: 4 }); fp(f, [[1.6,.2],[2.3,.2],[2.3,.7],[1.6,.7]], .02, K, 0, { nu: 6, nv: 3 }); fp(f, [[1.89,.2],[2.01,.2],[2.01,.7],[1.89,.7]], .028, RED, 0, { nu: 1, nv: 3 }); fp(f, [[1.6,.42],[2.3,.42],[2.3,.5],[1.6,.5]], .028, RED, 0, { nu: 6, nv: 1 }); b.next(); b.blob(...f(1.88, .76), .05, .06, .1, RED, 0, 8, 5); b.next(); b.blob(...f(2.02, .76), .05, .06, .1, RED, 0, 8, 5); });
     fp(Q, rect(-.012, .012, .66, 1.28), .014, BLK, 0, { nu: 1, nv: 3 }); b.next(); b.box(.14, 1.0, -2.44, .06, .18, .04, BLK); fp(Rf, rect(-.5, .5, 1.5, 1.8), .02, WHT, 0, { nu: 4, nv: 2 });
-    fb.q(-.62, .62, .1, .5, .014, DRK, 0, { nu: 6 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.86, .4, .065, .02, LMP, 3, .3, 10); } rb.q(-.6, .6, .55, .92, .014, DRK, 0, { nu: 5, nv: 1 }); }
+    fb.q(-.62, .62, .1, .5, .014, DRK, 0, { nu: 6 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.86, .4, .065, .02, LMP, 3, .3, 10); } rb.q(-.6, .6, .55, .92, .014, DRK, 0, { nu: 5, nv: 1 }); },
+  modelt({ b, c, fb, rb, h, F, Q, L, T, C, Rf, rect, both, fp, S, sh, n, zc }) {
+    // brass radiator with a black core, a cap on top and a crank below
+    const BR = hex('#e9b43c'); b.next(); b.box(0, .97, 1.53, .74, .66, .07, BR, 1); b.next(); b.box(0, .95, 1.572, .58, .5, .02, BLK); for (let i = -4; i <= 4; i++) { b.next(); b.box(i*.06, .95, 1.586, .012, .48, .01, DRK, 1); } b.next(); b.lathe([[.001,.1],[.045,.09],[.05,.03],[.07,0]], BR, 1, 10, 'y', [0,1.3,1.53]); b.next(); b.pipe([[0,.62,1.56],[0,.62,1.7],[.1,.62,1.7],[.1,.62,1.77]], .016, SIL, 1, 6);
+    // the frame and its two long black boards
+    b.next(); for (const s of [-1, 1]) b.box(s*.26, .58, 0, .08, .1, 3.1, BLK);
+    both((s, l) => { b.next(); b.lathe([[.001,-.13],[.07,-.12],[.13,-.02],[.145,.05],[.13,.055]], BR, 1, 16, 'z', [s*.52,1.06,1.5]); b.next(); b.disc((a, q) => [a, q, 1.555], s*.52, 1.06, .115, .006, LMP, 3, .3, 16); b.next(); b.tube([s*.52,.93,1.48], [s*.44,.66,1.4], .022, BLK); b.next(); b.box(s*.76, 1.24, .5, .1, .15, .1, BR, 1); b.next(); b.box(s*.76, 1.24, .555, .07, .09, .02, LMP, 3); b.next(); b.lathe([[.06,0],[.02,.07]], BR, 1, 8, 'y', [s*.76,1.32,.5]);
+      const wing = (z, a0, a1) => { const k = b.ctr; b.ctr = [s*.78, S.wr, z]; b.next(); b.sheet(steps(a0, a1, 12), [0,.12,.5,.88,1], (a, v) => { const r = .6+.035*Math.sin(Math.PI*v); return [s*(.62+.27*v), S.wr+Math.sin(a)*r, z+Math.cos(a)*r]; }, { col: BLK, kind: 1 }); b.ctr = k; }; wing(S.wz[0], .5, 2.75); wing(S.wz[1], .35, 2.7); b.next(); b.box(s*.76, .5, .03, .28, .045, 1.3, BLK, 1); for (let i = 0; i < 5; i++) { b.next(); b.box(s*.76, .528, (i-2)*.22, .2, .012, .04, BR, 1); }
+      for (let i = 0; i < 5; i++) fp(l, rect(1.34-i*.13, 1.29-i*.13, .86, 1.08), .012, BLK, 0, { nu: 1, nv: 2 }); fp(l, rect(.44, -1.5, .98, 1.0), .014, BR, 1, { nu: 9, nv: 1 }); fp(Q, rect(s*.93, s*.72, .74, .88), .03, RED, 0, { nu: 1, nv: 1 }); });
+    // bulb horn by the driver, a wicker hamper on the back
+    { const p = C(1)(.1, .16); b.next(); b.lathe([[.02,-.12],[.03,0],[.1,.12]], BR, 1, 12, 'z', [p[0]+.12,p[1]+.02,p[2]+.1]); b.next(); b.blob(p[0]+.12, p[1]+.02, p[2]-.08, .06, .06, .07, BLK, 0, 10, 7); } b.next(); b.box(0, .98, -1.76, .84, .34, .26, hex('#c98a4b')); for (const x of [-.24,.24]) { b.next(); b.box(x, .98, -1.76, .06, .36, .275, hex('#7a4a28')); } b.next(); b.box(0, 1.16, -1.76, .88, .04, .3, hex('#e0a860'));
+    fb.next(); fb.tube([-.78,.56,1.8], [.78,.56,1.8], .045, BR, 1, 10); for (const s of [-1, 1]) { fb.next(); fb.tube([s*.26,.56,1.8], [s*.26,.58,1.45], .03, BLK); fb.next(); fb.blob(s*.78, .56, 1.8, .06, .06, .06, BR, 1, 10, 7); rb.next(); rb.tube([s*.3,.56,-1.92], [s*.3,.58,-1.5], .03, BLK); } rb.next(); rb.tube([-.7,.56,-1.92], [.7,.56,-1.92], .045, BR, 1, 10); },
+  gt40({ b, c, fb, rb, h, F, Q, L, T, C, Rf, rect, both, fp, n, zc, zr, wrr }) {
+    const light = c[0]+c[1]+c[2] > 2.3, ST = hex(light ? '#24509a' : '#fbf7ec'), nose = 1.86;
+    both((s, l) => { // long lamps under clear covers, running back up the wings
+      fp(F, [[s*.52,.355],[s*.97,.36],[s*.97,.45],[s*.58,.44]], .014, BLK, 0, { nu: 4 }); for (const u of [.68,.86]) { b.next(); b.disc(F, s*u, .403, .036, .03, LMP, 3, .3, 12); } fp(l, [[1.8,.38],[1.5,.5],[1.42,.6],[1.8,.45]], .014, LMP, 3, { nu: 3 });
+      // two nostrils on the nose, scoops on the hips, a row of cooling slots
+      h.next(); h.patch(T, [[s*.18,1.5],[s*.6,1.42],[s*.56,1.16],[s*.2,1.2]], .014, BLK, 0, { nu: 3, nv: 3 }); fp(l, [[-.5,.4],[-.72,.36],[-.72,.62],[-.58,.66]], .018, BLK, 0, { nu: 2, nv: 2 }); fp((u, z) => T(u, z), [[s*.82,-.84],[s*.97,-.84],[s*.97,-1.02],[s*.86,-1.02]], .02, BLK, 0, { nu: 2, nv: 2 }); for (let i = 0; i < 3; i++) fp(l, rect(.72-i*.09, .67-i*.09, .5, .62), .014, BLK, 0, { nu: 1, nv: 1 });
+      for (const u of [.62,.82]) { b.next(); b.disc(Q, s*u, .61, .058, .016, SIL, 1, 0, 14); b.next(); b.disc(Q, s*u, .61, .045, .028, RED, 0, .3, 14); } fp(l, rect(.7, -.7, .245, .3), .016, ST, 1, { nu: 6, nv: 1 });
+      b.next(); b.lathe([[.001,0],[.05,0],[.058,.26],[.04,.26]], SIL, 1, 12, 'z', [s*.12,.5,-2.16]); });
+    // one wide stripe, nose to tail
+    h.next(); h.patch(T, rect(-.16, .16, nose, zc+.02), .016, ST, 1, { nu: 3, nv: 9 }); fp(Rf, rect(-.2, .2, .06, n-.04), .008, ST, 1, { nu: 3, nv: 8 }); fp((u, z) => T(u, z), rect(-.16, .16, zr-.02, -1.86), .012, ST, 1, { nu: 3, nv: 3 }); for (let i = 0; i < 5; i++) fp((u, t) => wrr(u, t), rect(-.7, .7, .12+i*.16, .19+i*.16), .03, BLK, 0, { nu: 5, nv: 1 });
+    fp(Q, rect(-.5, .5, .52, .68), .012, BLK, 0, { nu: 5 }); b.next(); b.sheet(steps(-1, 1, 10), [0,1,2], (u, v) => [u*.76, .77+[0,.06,0][v]+.01*(1-u*u), -1.86-v*.05], { col: c, kind: 1 });
+    fb.next(); fb.patch(fb.P, [[-.4,.2],[.4,.2],[.46,.95],[-.46,.95]], .012, BLK, 0, { nu: 7 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.74, .6, .05, .022, hex('#ffd23f'), 3, .35, 12); } rb.q(-.7, .7, .05, .4, .014, BLK, 0, { nu: 7 }); },
+  maverick({ b, c, fb, rb, F, Q, L, rect, both, fp, C, zr, sh }) {
+    fp(F, rect(-.98, .98, .74, .97), .016, BLK, 0, { nu: 10 }); fp(F, rect(-.6, .6, .835, .88), .034, SIL, 1, { nu: 7, nv: 1 }); for (const y of [.785,.925]) fp(F, rect(-.6, .6, y-.01, y+.01), .028, DRK, 1, { nu: 7, nv: 1 }); b.next(); b.disc(F, 0, .857, .075, .048, hex('#24509a'), 1, .3, 14);
+    both((s, l) => { fp(F, rect(s*.64, s*.97, .915, .955), .032, LMP, 3, { nu: 4, nv: 1 }); fp(F, rect(s*.64, s*.71, .76, .915), .032, LMP, 3, { nu: 1, nv: 2 }); fp(F, rect(s*.64, s*.97, .76, .8), .032, LMP, 3, { nu: 4, nv: 1 }); fp(F, rect(s*.75, s*.95, .82, .895), .032, SIL, 1, { nu: 3, nv: 1 }); fp(l, rect(1.95, 1.76, .77, .94), .018, AMB, 3, { nu: 2, nv: 1 }); fp(Q, rect(s*.99, s*.83, .78, 1.09), .028, RED, 0, { nu: 1, nv: 3 }); fp(Q, rect(s*.98, s*.84, .88, .95), .034, WHT, 0, { nu: 1, nv: 1 });
+      b.next(); b.tube([C(s)(.5,1)[0]*.92,1.7,.05], [C(s)(1.7,1)[0]*.92,1.69,-.72], .02, SIL, 1); for (const k of [.55,1.6]) { const p = C(s)(k,1); b.next(); b.tube([p[0]*.92,p[1]-.01,p[2]], [p[0]*.92,p[1]+.06,p[2]], .018, SIL, 1, 4); } fp(l, rect(.9, -.98, .6, .635), .018, c, 1, { nu: 7, nv: 1 }); });
+    fp(Q, rect(-.7, .7, .76, 1.08), .012, c, 1, { nu: 3 }); fp(Q, rect(-.5, .5, .87, .95), .02, DRK, 0, { nu: 3, nv: 1 }); fp(Q, rect(-.1, .1, 1.0, 1.05), .02, BLK, 0, { nu: 1, nv: 1 });
+    // a good year for pumpkins
+    const PK = hex('#ff8a1e'), k = b.ctr; for (const [x, z, r] of [[-.4,-1.22,.24],[.12,-1.2,.27],[.5,-1.36,.19],[-.18,-1.62,.26],[.32,-1.72,.24],[-.52,-1.76,.18],[.02,-1.44,.2]]) { const y = 1.0+r*.35+(r === .2 ? .22 : 0); b.ctr = [x, y, z]; b.next(); b.sheet(steps(0, TAU, 20), steps(-1, 1, 7), (a, v) => { const q = Math.cos(v*Math.PI/2)**.75*r*(1-.1*Math.abs(Math.cos(a*4))); return [x+Math.cos(a)*q, y+Math.sin(v*Math.PI/2)*r*.78, z+Math.sin(a)*q]; }, { col: PK }); b.next(); b.tube([x, y+r*.7, z], [x+.03, y+r*1.12, z+.02], .024, hex('#4f8f34'), 0, 6); } b.ctr = k;
+    fb.q(-.62, .62, .14, .55, .014, DRK, 0, { nu: 6 }); fb.q(-.44, .44, -.4, .1, .02, SIL, 1, { nu: 5, nv: 1 }); for (const s of [-1, 1]) { fb.next(); fb.disc(fb.P, s*.84, .5, .06, .022, LMP, 3, .3, 10); } rb.q(-.35, .35, .7, .94, .016, DRK, 0, { nu: 3, nv: 1 }); },
+  hotrod({ b, c, fb, rb, h, F, Q, L, T, C, rect, both, fp, S, sh, X }) {
+    // a tall chrome shell with thin upright bars
+    b.next(); b.sheet(steps(-1, 1, 10), steps(0, 1, 6), (u, v) => [u*(.2+.12*v**.6), .44+v*.52, 1.545+.05*(1-u*u)], { col: SIL, kind: 1 }); b.next(); b.sheet(steps(-1, 1, 10), steps(0, 1, 6), (u, v) => [u*(.155+.11*v**.6), .48+v*.43, 1.562+.05*(1-u*u)], { col: BLK }); for (let i = -4; i <= 4; i++) { const u = i/5; b.next(); b.tube([u*.16,.49,1.572+.05*(1-u*u)], [u*.25,.9,1.572+.05*(1-u*u)], .009, SIL, 1, 5); }
+    b.next(); for (const s of [-1, 1]) b.box(s*.27, .38, 0, .07, .1, 3.1, BLK); b.next(); b.tube([-.52,.76,1.46], [.52,.76,1.46], .022, SIL, 1);
+    const Y = hex('#ffd23f'), O = hex('#ff7a1e'); both((s, l) => { b.next(); b.lathe([[.001,-.17],[.07,-.14],[.115,-.02],[.12,.04],[.105,.045]], SIL, 1, 16, 'z', [s*.52,.8,1.48]); b.next(); b.disc((a, q) => [a, q, 1.525], s*.52, .8, .1, .006, LMP, 3, .3, 16);
+      // four pipes a side, sweeping back into one
+      for (let i = 0; i < 4; i++) { const z = 1.2-i*.17, x = X(z, .7); b.next(); b.pipe([[s*(x-.03),.78,z],[s*(x+.1),.76,z-.02],[s*(x+.15),.6,z-.14],[s*.62,.42,z-.34]], .032, SIL, 1, 7); } b.next(); b.tube([s*.63,.38,.72], [s*.66,.36,-.62], .055, SIL, 1, 10); b.next(); b.tube([s*.66,.36,-.62], [s*.66,.36,-.66], .042, BLK, 0, 10);
+      // painted flames licking back over the doors
+      for (const [k, col, lift] of [[1, O, .014], [.62, Y, .02]]) for (const [y0, y1, z1, yt] of [[.8,.95,-.1,.9],[.66,.82,-.42,.72],[.52,.68,.02,.56]]) { const ym = (y0+y1)/2, hh = (y1-y0)/2*k; fp(l, [[.92,ym-hh],[.3,ym-hh*.9],[.3,ym+hh*.9],[.92,ym+hh]], lift, col, 1, { nu: 5, nv: 1 }); const ze = .3+(z1-.3)*(.4+.6*k); fp(l, [[.3,ym-hh*.9],[ze,yt-.006],[ze,yt+.006],[.3,ym+hh*.9]], lift, col, 1, { nu: 5, nv: 1 }); }
+      b.next(); b.lathe([[.001,-.03],[.05,-.02],[.055,.02]], SIL, 1, 12, 'z', [s*.38,.66,-1.83]); b.next(); b.disc((a, q) => [a, q, -1.862], s*.38, .66, .045, .004, RED, 3, .2, 12); b.next(); b.tube([s*.38,.66,-1.8], [s*.34,.6,-1.62], .018, SIL, 1); });
+    // the blower: a ribbed box, a belt and a scoop with three red flaps. It goes when the bonnet goes
+    { const y = T(0, .95)[1]; h.next(); h.box(0, y+.03, .95, .34, .1, .5, SIL, 1); h.next(); h.box(0, y+.16, .95, .3, .17, .44, DRK, 1); for (let i = 0; i < 6; i++) { h.next(); h.box(0, y+.16, .77+i*.072, .325, .19, .022, SIL, 1); } h.next(); h.sheet([-1,-.8,.8,1], [0,1,2], (u, v) => [u*[.17,.2,.19][v], y+[.25,.38,.26][v]*(1-.12*(Math.abs(u) > .9)), .95+[-.22,.12,.24][v]], { col: SIL, kind: 1 }); for (let i = -1; i <= 1; i++) { h.next(); h.box(i*.11, y+.31, 1.18, .09, .09, .02, RED, 1); } h.next(); h.box(0, y+.09, 1.23, .1, .3, .03, BLK); for (const q of [.0,.2]) { h.next(); h.cyl(0, y+q, 1.24, .06, .06, 'z', SIL, 1, 12); } }
+    fb.next(); fb.tube([-.62,.46,1.82], [.62,.46,1.82], .035, SIL, 1, 10); rb.next(); rb.tube([-.6,.46,-1.92], [.6,.46,-1.92], .035, SIL, 1, 10); for (const s of [-1, 1]) { fb.next(); fb.tube([s*.27,.46,1.82], [s*.27,.4,1.5], .026, SIL, 1); rb.next(); rb.tube([s*.27,.46,-1.92], [s*.27,.4,-1.5], .026, SIL, 1); } }
 };
 
 const carCache = new Map();
@@ -421,10 +550,10 @@ function wheelInto(b, r, w, rim, lug) {
     const x = e*h, ring = (p, col, kind, n = 20) => b.lathe(p.map(([q, d]) => [q*r, x+e*d]), col, kind, n, 'x'); b.ctr = [e*-.2,0,0];
     b.part = 83; ring([[.655,-.03],[.66,.012],[.61,.014],[.585,-.03],[.57,-.09]], rim === 'steel' ? WHT : SIL, 1); b.part = 84; ring([[.585,-.1],[.001,-.1]], [.12,.11,.15], 0, 14); b.part = 85; ring([[.36,-.085],[.16,-.085]], hex('#8a8794'), 1, 14);
     const spoke = (a, r0, r1, w0, w1, d0, d1, col) => { const c = Math.cos(a), s = Math.sin(a), P = (q, t, d) => [x+e*d, s*q*r + c*t*r, c*q*r - s*t*r]; b.ctr = [e*-9,0,0]; b.quad(P(r0,-w0,d0), P(r0,w0,d0), P(r1,w1,d1), P(r1,-w1,d1), col, 1); for (const g of [-1, 1]) { b.ctr = P((r0+r1)/2, 0, -.05); b.quad(P(r0,g*w0,d0), P(r1,g*w1,d1), P(r1,g*w1,d1-.05), P(r0,g*w0,d0-.05), col.map(v => v*.7), 1); } };
-    b.part = 86; const col = rim === 'steel' ? WHT : SIL;
+    b.part = 86; const col = rim === 'steel' ? WHT : rim === 'wood' ? hex('#d79a55') : SIL;
     if (rim === 'steel') { ring([[.58,-.05],[.5,-.03],[.3,-.02],[.22,.0],[.001,.0]], WHT, 1); for (let i = 0; i < 8; i++) { const a = i/8*TAU; b.part = 87; b.ctr = [e*-9,0,0]; b.disc((u, v) => [x-e*.03, v, u], Math.cos(a)*r*.41, Math.sin(a)*r*.41, r*.062, .014, BLK, 0, 0, 7); } }
     else if (rim === 'hub') { ring([[.58,-.04],[.5,-.01],[.34,.012],[.2,.02],[.001,.03]], SIL, 1); for (let i = 0; i < 14; i++) { b.part = 87; spoke(i/14*TAU, .37, .53, .018, .03, .02, .004, BLK); } }
-    else { const n = rim === 'five' ? 5 : rim === 'six' ? 6 : 10; for (let i = 0; i < n; i++) { const a = i/n*TAU; if (n === 5) { spoke(a-.13, .14, .6, .055, .05, -.01, .0, col); spoke(a+.13, .14, .6, .055, .05, -.01, .0, col); } else spoke(a, .12, .6, n === 6 ? .075 : .04, n === 6 ? .11 : .045, -.01, .002, col); } }
+    else { const n = rim === 'five' ? 5 : rim === 'six' ? 6 : rim === 'wood' ? 12 : 10; for (let i = 0; i < n; i++) { const a = i/n*TAU; if (n === 5) { spoke(a-.13, .14, .6, .055, .05, -.01, .0, col); spoke(a+.13, .14, .6, .055, .05, -.01, .0, col); } else spoke(a, .12, .6, n === 6 ? .075 : .04, n === 6 ? .11 : .045, -.01, .002, col); } }
     b.part = 88; ring([[.17,-.03],[.16,.012],[.001,.016]], lug ? BLK : SIL, 1, 12); b.part = 89; b.ctr = [e*-9,0,0]; for (let i = 0; i < 5; i++) { const a = i/5*TAU+.3; b.disc((u, v) => [x+e*.002, v, u], Math.cos(a)*r*.21, Math.sin(a)*r*.21, r*.024, .012, DRK, 1, .2, 5); }
   }
 }
