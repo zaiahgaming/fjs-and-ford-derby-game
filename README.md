@@ -45,7 +45,7 @@ It prints the address to open, for example `http://192.168.0.10:8484/`. Any devi
 
 ## The public page's go-between
 
-`worker.js` does the same job as `server.js` on [Cloudflare Workers](https://workers.cloudflare.com), so players on the public page don't have to connect to each other. `wrangler.jsonc` holds its settings, and Cloudflare deploys it from this repository. It only accepts players from the address in `ORIGIN`. The game uses it once its address is filled in as `CLOUD` in `net.js`. If it can't be reached, for example because the free daily limit is used up, players connect directly instead.
+`worker.js` does the same job as `server.js` on [Cloudflare Workers](https://workers.cloudflare.com), so players on the public page don't have to connect to each other. `wrangler.jsonc` holds its settings, and Cloudflare deploys it from this repository. It only accepts players from the address in `ORIGIN`. Its address is `CLOUD` in `net.js`. If it can't be reached, for example because the free daily limit is used up, players connect directly instead.
 
 ## Online play
 

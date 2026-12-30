@@ -69,7 +69,7 @@ const Net = (() => {
   }
   // our own server (server.js) carries everything when the page came from it. In a world it also says who the host is
   // CLOUD is the address of worker.js, which does the same for the public page. Without it, or while it can't be reached, players connect directly
-  const CLOUD = window.DERBY_CLOUD || '', onServer = !!window.DERBY_SERVER, relayed = () => inClaude() || onServer; let cloudOff = -1e9;
+  const CLOUD = window.DERBY_CLOUD || 'wss://fjs-and-ford-derby-game.herosgames.workers.dev', onServer = !!window.DERBY_SERVER, relayed = () => inClaude() || onServer; let cloudOff = -1e9;
   const byCloud = () => !!CLOUD && !relayed() && performance.now()-cloudOff > 300000, noCloud = e => /game server/.test(e.message) && byCloud() && (cloudOff = performance.now(), true);
   async function serverCarrier(code, host) {
     if (!N.me) N.me = Array.from({ length: 12 }, () => 'abcdefghijklmnopqrstuvwxyz'[Math.random()*26|0]).join('');
